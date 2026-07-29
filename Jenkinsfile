@@ -23,6 +23,16 @@ pipeline {
     stage('Dependency audit') {
       steps { sh 'npm audit --audit-level=high || true' }
     }
+    stage('Secret scan') {
+      steps {
+        sh 'docker run --rm -v jenkins-devops-stack_jenkins_home:/jhome zricethezav/gitleaks:latest detect --source=/jhome/workspace/trading-app --no-git -v || true'
+      }
+    }
+    stage('Vulnerability scan') {
+      steps {
+        sh 'docker run --rm -v jenkins-devops-stack_jenkins_home:/jhome aquasec/trivy:latest fs --severity HIGH,CRITICAL --scanners vuln /jhome/workspace/trading-app || true'
+      }
+    }
   }
   post {
     success { echo 'Pipeline succeeded ✅' }
