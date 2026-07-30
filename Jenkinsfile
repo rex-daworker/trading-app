@@ -1,5 +1,5 @@
 pipeline {
-  agent any
+  agent { label 'docker-agent' }
   tools { nodejs 'node20' }
   environment { SCANNER_HOME = tool 'sonar-scanner' }
   stages {
@@ -57,4 +57,3 @@ pipeline {
     failure { echo 'Pipeline failed ❌' }
   }
 }
-  
