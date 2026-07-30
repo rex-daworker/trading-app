@@ -33,6 +33,11 @@ pipeline {
         sh 'docker run --rm -v jenkins-devops-stack_jenkins_home:/jhome aquasec/trivy:latest fs --severity HIGH,CRITICAL --scanners vuln /jhome/workspace/trading-app || true'
       }
     }
+    stage('Package') {
+      steps {
+        sh 'tar czf trading-app-${BUILD_NUMBER}.tar.gz -C dist .'
+      }
+    }
   }
   post {
     success { echo 'Pipeline succeeded ✅' }
