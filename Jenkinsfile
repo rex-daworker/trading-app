@@ -47,7 +47,7 @@ pipeline {
     stage('Publish to Nexus') {
       steps {
         withCredentials([usernamePassword(credentialsId: 'nexus-creds', usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASS')]) {
-          sh 'curl -u $NEXUS_USER:$NEXUS_PASS --upload-file trading-app-${BUILD_NUMBER}.tar.gz http://nexus:8081/repository/trading-app-releases/'
+          sh 'curl -f -u $NEXUS_USER:$NEXUS_PASS --upload-file trading-app-${BUILD_NUMBER}.tar.gz http://nexus:8081/repository/trading-app-releases/'
         }
       }
     }
