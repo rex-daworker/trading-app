@@ -1,18 +1,29 @@
+import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { usePalette } from "../../context/PaletteContext";
 import { useCurrency } from "../../context/CurrencyContext";
 import type { WatchRow } from "../../hooks/useWatchlistQuotes";
 import Change from "./Change";
+import Sparkline from "./Sparkline";
 import Skeleton from "../Skeleton";
 
 interface WatchlistRowsProps {
   rows: WatchRow[];
   /** Larger tap targets for the compact layout. */
   roomy?: boolean;
+  /** Recent closes per symbol; when given, each row shows a trend line. */
+  sparklines?: Record<string, number[]>;
+  /** When given, each row gets a remove button. */
+  onRemove?: (symbol: string) => void;
 }
 
 /** Plain watchlist rows with Buy/Sell buttons that open the command palette. */
-function WatchlistRows({ rows, roomy = false }: WatchlistRowsProps) {
+function WatchlistRows({
+  rows,
+  roomy = false,
+  sparklines,
+  onRemove,
+}: WatchlistRowsProps) {
   const { t } = useTranslation();
   const { format } = useCurrency();
   const { openPalette } = usePalette();
@@ -30,6 +41,12 @@ function WatchlistRows({ rows, roomy = false }: WatchlistRowsProps) {
               {shares > 0 && ` · ${t("dashboard.summary.sharesHeld", { count: shares })}`}
             </div>
           </div>
+          {sparklines?.[entry.symbol] && (
+            <Sparkline
+              values={sparklines[entry.symbol]}
+              trend={quote?.dp ?? 0}
+            />
+          )}
           {pending ? (
             <Skeleton className="h-8 w-24" />
           ) : quote && quote.c > 0 ? (
@@ -55,6 +72,17 @@ function WatchlistRows({ rows, roomy = false }: WatchlistRowsProps) {
                 className={`rounded-lg border border-gray-300 text-sm font-medium hover:bg-gray-100 dark:border-white/20 dark:hover:bg-white/10 ${btn}`}
               >
                 {t("palette.sell")}
+              </button>
+            )}
+            {onRemove && (
+              <button
+                onClick={() => onRemove(entry.symbol)}
+                aria-label={t("dashboard.watchlistItem.remove", {
+                  symbol: entry.symbol,
+                })}
+                className="rounded-lg p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-gray-200"
+              >
+                <X size={14} />
               </button>
             )}
           </div>

@@ -6,24 +6,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { ReactNode } from "react";
-import {
-  parseGoal,
-  parseLayout,
-  resolveLayout,
-  type Layout,
-} from "../lib/preferences";
+import { NARROW_QUERY, parseGoal } from "../lib/preferences";
 
-const LAYOUT_KEY = "tradeflow.layout";
 const GOAL_KEY = "tradeflow.goal";
-const NARROW_QUERY = "(max-width: 767px)";
 
 interface PreferencesContextValue {
-  /** The layout actually shown (compact is forced on phone-sized screens). */
-  layout: Layout;
-  /** What the user chose in Settings. */
-  preferredLayout: Layout;
-  setLayout: (layout: Layout) => void;
-  forcedCompact: boolean;
+  /** True on phone-sized screens, where the compact rendering takes over. */
+  isNarrow: boolean;
   goal: number;
   setGoal: (goal: number) => void;
 }
@@ -49,42 +38,28 @@ function write(key: string, value: string) {
 }
 
 function subscribeNarrow(onChange: () => void) {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
   const mq = window.matchMedia(NARROW_QUERY);
   mq.addEventListener("change", onChange);
   return () => mq.removeEventListener("change", onChange);
 }
 
+function getNarrow() {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia(NARROW_QUERY).matches;
+}
+
 export function PreferencesProvider({ children }: { children: ReactNode }) {
-  const [preferredLayout, setLayout] = useState<Layout>(() =>
-    parseLayout(read(LAYOUT_KEY)),
-  );
   const [goal, setGoal] = useState<number>(() => parseGoal(read(GOAL_KEY)));
 
-  const forcedCompact = useSyncExternalStore(
-    subscribeNarrow,
-    () => window.matchMedia(NARROW_QUERY).matches,
-    () => false,
-  );
-
-  useEffect(() => {
-    write(LAYOUT_KEY, preferredLayout);
-  }, [preferredLayout]);
+  const isNarrow = useSyncExternalStore(subscribeNarrow, getNarrow, () => false);
 
   useEffect(() => {
     write(GOAL_KEY, String(goal));
   }, [goal]);
 
   return (
-    <PreferencesContext.Provider
-      value={{
-        layout: resolveLayout(preferredLayout, forcedCompact),
-        preferredLayout,
-        setLayout,
-        forcedCompact,
-        goal,
-        setGoal,
-      }}
-    >
+    <PreferencesContext.Provider value={{ isNarrow, goal, setGoal }}>
       {children}
     </PreferencesContext.Provider>
   );

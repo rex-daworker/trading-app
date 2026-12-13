@@ -77,7 +77,8 @@
       "daily": "Daily",
       "liveCaption": "Live — a new point every 15s",
       "loadingCandles": "Loading daily candles…",
-      "candleError": "Couldn't load candle data"
+      "candleError": "Couldn't load candle data",
+      "remove": "Remove {{symbol}} from the watchlist"
     },
     "stockCard": {
       "removeAria": "Remove {{symbol}}"
@@ -136,7 +137,13 @@
       "recapBest": "Best mover: {{symbol}} {{change}}.",
       "recapAlerts_one": "{{count}} price alert is watching.",
       "recapAlerts_other": "{{count}} price alerts are watching.",
-      "sharesHeld": "{{count}} held"
+      "sharesHeld": "{{count}} held",
+      "vsBenchmark": "vs S&P 500",
+      "points": "{{points}} pts",
+      "watchlist": "Watchlist",
+      "watchlistEmpty": "Your watchlist is empty. Search above to add a symbol.",
+      "recapWeekUp": "Up {{amount}} this week.",
+      "recapWeekDown": "Down {{amount}} this week."
     },
     "terminal": {
       "tickerAria": "Watchlist ticker",
@@ -168,6 +175,15 @@
         "noPrice": "No price available",
         "tradeFailed": "Trade failed"
       }
+    },
+    "chart": {
+      "title": "Portfolio value",
+      "yours": "Your portfolio",
+      "benchmark": "S&P 500 (SPY)",
+      "rangeLabel": "Time range",
+      "overRange": "over {{range}}",
+      "loading": "Rebuilding history from your trades…",
+      "missingSymbols": "No price history for {{symbols}}, so those holdings are left out of the line."
     }
   },
   "analytics": {
@@ -251,30 +267,6 @@
       "unsupported": "This browser does not support notifications.",
       "denied": "Notifications are blocked. Allow them for this site in your browser settings."
     },
-    "layout": {
-      "label": "Layout",
-      "description": "Choose how TradeFlow looks and feels. Your choice is saved in this browser.",
-      "options": {
-        "glass": {
-          "name": "Glass",
-          "hint": "Sidebar, charts and heatmap"
-        },
-        "terminal": {
-          "name": "Terminal",
-          "hint": "Dense, dark, keyboard-friendly"
-        },
-        "command": {
-          "name": "Command",
-          "hint": "Search and command first"
-        },
-        "compact": {
-          "name": "Compact",
-          "hint": "One column, thumb-friendly"
-        }
-      },
-      "mobileNote": "On phones the Compact layout is always used, so everything stays reachable.",
-      "forcedNote": "Your screen is narrow, so Compact is in use. Your saved choice returns on a wider screen."
-    },
     "goal": {
       "label": "Portfolio goal",
       "note": "The goal ring and bar on your dashboard track progress from 100,000 to this amount (USD)."
@@ -300,7 +292,8 @@
     "alerts": "Alerts",
     "history": "History",
     "news": "News",
-    "settings": "Settings"
+    "settings": "Settings",
+    "alertsArmed": "{{count}} alerts waiting"
   },
   "greeting": {
     "morning": "Good morning",

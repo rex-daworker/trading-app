@@ -77,7 +77,8 @@
       "daily": "Päivittäinen",
       "liveCaption": "Reaaliaikainen — uusi piste 15 sekunnin välein",
       "loadingCandles": "Ladataan päivittäisiä kynttiläkuvioita…",
-      "candleError": "Kynttiläkuviodatan lataaminen epäonnistui"
+      "candleError": "Kynttiläkuviodatan lataaminen epäonnistui",
+      "remove": "Poista {{symbol}} seurantalistalta"
     },
     "stockCard": {
       "removeAria": "Poista {{symbol}}"
@@ -136,7 +137,13 @@
       "recapBest": "Paras liikkuja: {{symbol}} {{change}}.",
       "recapAlerts_one": "{{count}} hintahälytys seuraa.",
       "recapAlerts_other": "{{count}} hintahälytystä seuraa.",
-      "sharesHeld": "{{count}} omistuksessa"
+      "sharesHeld": "{{count}} omistuksessa",
+      "vsBenchmark": "vs. S&P 500",
+      "points": "{{points}} pistettä",
+      "watchlist": "Seurantalista",
+      "watchlistEmpty": "Seurantalistasi on tyhjä. Hae yläpuolelta ja lisää tunnus.",
+      "recapWeekUp": "Nousua {{amount}} tällä viikolla.",
+      "recapWeekDown": "Laskua {{amount}} tällä viikolla."
     },
     "terminal": {
       "tickerAria": "Seurantalistan kurssit",
@@ -168,6 +175,15 @@
         "noPrice": "Hintaa ei saatavilla",
         "tradeFailed": "Kauppa epäonnistui"
       }
+    },
+    "chart": {
+      "title": "Salkun arvo",
+      "yours": "Sinun salkkusi",
+      "benchmark": "S&P 500 (SPY)",
+      "rangeLabel": "Aikaväli",
+      "overRange": "jaksolla {{range}}",
+      "loading": "Rakennetaan historiaa kaupoistasi…",
+      "missingSymbols": "Tunnuksille {{symbols}} ei löydy hintahistoriaa, joten ne jäävät viivasta pois."
     }
   },
   "analytics": {
@@ -251,30 +267,6 @@
       "unsupported": "Tämä selain ei tue ilmoituksia.",
       "denied": "Ilmoitukset on estetty. Salli ne tälle sivustolle selaimen asetuksista."
     },
-    "layout": {
-      "label": "Ulkoasu",
-      "description": "Valitse, miltä TradeFlow näyttää ja tuntuu. Valinta tallentuu tähän selaimeen.",
-      "options": {
-        "glass": {
-          "name": "Glass",
-          "hint": "Sivupalkki, kaaviot ja lämpökartta"
-        },
-        "terminal": {
-          "name": "Terminal",
-          "hint": "Tiivis, tumma, näppäimistöystävällinen"
-        },
-        "command": {
-          "name": "Command",
-          "hint": "Haku ja komennot edellä"
-        },
-        "compact": {
-          "name": "Compact",
-          "hint": "Yksi sarake, peukalolle sopiva"
-        }
-      },
-      "mobileNote": "Puhelimissa käytetään aina Compact-ulkoasua, jotta kaikki pysyy käden ulottuvilla.",
-      "forcedNote": "Näyttösi on kapea, joten käytössä on Compact. Tallennettu valintasi palaa leveämmällä näytöllä."
-    },
     "goal": {
       "label": "Salkun tavoite",
       "note": "Kojelaudan tavoiterengas ja -palkki seuraavat edistymistä 100 000:sta tähän summaan (USD)."
@@ -300,7 +292,8 @@
     "alerts": "Hälytykset",
     "history": "Historia",
     "news": "Uutiset",
-    "settings": "Asetukset"
+    "settings": "Asetukset",
+    "alertsArmed": "{{count}} hälytystä odottaa"
   },
   "greeting": {
     "morning": "Hyvää huomenta",

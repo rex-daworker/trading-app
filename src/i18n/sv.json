@@ -77,7 +77,8 @@
       "daily": "Dagligen",
       "liveCaption": "Live — en ny punkt var 15:e sekund",
       "loadingCandles": "Laddar dagliga candlesticks…",
-      "candleError": "Kunde inte ladda candlestick-data"
+      "candleError": "Kunde inte ladda candlestick-data",
+      "remove": "Ta bort {{symbol}} från bevakningslistan"
     },
     "stockCard": {
       "removeAria": "Ta bort {{symbol}}"
@@ -136,7 +137,13 @@
       "recapBest": "Bäst idag: {{symbol}} {{change}}.",
       "recapAlerts_one": "{{count}} prislarm bevakar.",
       "recapAlerts_other": "{{count}} prislarm bevakar.",
-      "sharesHeld": "{{count}} i innehav"
+      "sharesHeld": "{{count}} i innehav",
+      "vsBenchmark": "mot S&P 500",
+      "points": "{{points}} p",
+      "watchlist": "Bevakningslista",
+      "watchlistEmpty": "Din bevakningslista är tom. Sök ovan för att lägga till en symbol.",
+      "recapWeekUp": "Upp {{amount}} denna vecka.",
+      "recapWeekDown": "Ned {{amount}} denna vecka."
     },
     "terminal": {
       "tickerAria": "Bevakningslistans kurser",
@@ -168,6 +175,15 @@
         "noPrice": "Inget pris tillgängligt",
         "tradeFailed": "Affären misslyckades"
       }
+    },
+    "chart": {
+      "title": "Portföljvärde",
+      "yours": "Din portfölj",
+      "benchmark": "S&P 500 (SPY)",
+      "rangeLabel": "Tidsintervall",
+      "overRange": "under {{range}}",
+      "loading": "Bygger historik från dina affärer…",
+      "missingSymbols": "Ingen prishistorik för {{symbols}}, så de innehaven utelämnas ur linjen."
     }
   },
   "analytics": {
@@ -251,30 +267,6 @@
       "unsupported": "Den här webbläsaren stöder inte notiser.",
       "denied": "Notiser är blockerade. Tillåt dem för den här webbplatsen i webbläsarens inställningar."
     },
-    "layout": {
-      "label": "Layout",
-      "description": "Välj hur TradeFlow ser ut och känns. Ditt val sparas i den här webbläsaren.",
-      "options": {
-        "glass": {
-          "name": "Glass",
-          "hint": "Sidofält, diagram och värmekarta"
-        },
-        "terminal": {
-          "name": "Terminal",
-          "hint": "Tät, mörk, tangentbordsvänlig"
-        },
-        "command": {
-          "name": "Command",
-          "hint": "Sök och kommandon först"
-        },
-        "compact": {
-          "name": "Compact",
-          "hint": "En kolumn, tummvänlig"
-        }
-      },
-      "mobileNote": "På mobiler används alltid Compact-layouten så att allt är nåbart.",
-      "forcedNote": "Din skärm är smal, så Compact används. Ditt sparade val återkommer på en bredare skärm."
-    },
     "goal": {
       "label": "Portföljmål",
       "note": "Målringen och målfältet på din översikt följer framstegen från 100 000 till detta belopp (USD)."
@@ -300,7 +292,8 @@
     "alerts": "Varningar",
     "history": "Historik",
     "news": "Nyheter",
-    "settings": "Inställningar"
+    "settings": "Inställningar",
+    "alertsArmed": "{{count}} varningar väntar"
   },
   "greeting": {
     "morning": "God morgon",

@@ -5,8 +5,6 @@ import type { Currency } from "../context/CurrencyContext";
 import { useTranslation } from "react-i18next";
 import { usePreferences } from "../context/PreferencesContext";
 import { useTheme } from "../context/ThemeContext";
-import { LAYOUTS } from "../lib/preferences";
-import type { Layout } from "../lib/preferences";
 import { validateGoal } from "../lib/validation";
 import LanguageSelect from "../components/controls/LanguageSelect";
 import ThemeSelect from "../components/controls/ThemeSelect";
@@ -18,60 +16,9 @@ const CURRENCY_SYMBOLS: Record<Currency, string> = {
   NGN: "₦",
 };
 
-/** Tiny wireframes so each layout is recognisable before it is chosen. */
-function Wireframe({ layout }: { layout: Layout }) {
-  const box = "rounded-sm bg-current opacity-25";
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-16 w-full gap-1 rounded-md border border-gray-300 p-1 text-gray-700 dark:border-white/20 dark:text-gray-200"
-    >
-      {layout === "glass" && (
-        <>
-          <div className={`w-1/5 ${box}`} />
-          <div className="flex flex-1 flex-col gap-1">
-            <div className={`h-3 ${box}`} />
-            <div className="flex flex-1 gap-1">
-              <div className={`flex-[2] ${box}`} />
-              <div className={`flex-1 ${box}`} />
-            </div>
-          </div>
-        </>
-      )}
-      {layout === "terminal" && (
-        <div className="flex flex-1 flex-col gap-1">
-          <div className={`h-1.5 ${box}`} />
-          <div className="flex flex-1 gap-1">
-            <div className={`flex-[2] ${box}`} />
-            <div className={`flex-1 ${box}`} />
-          </div>
-          <div className={`h-2 ${box}`} />
-        </div>
-      )}
-      {layout === "command" && (
-        <div className="mx-auto flex w-3/4 flex-col gap-1">
-          <div className={`h-3 ${box}`} />
-          <div className="flex flex-1 gap-1">
-            <div className={`flex-1 ${box}`} />
-            <div className={`flex-1 ${box}`} />
-            <div className={`flex-1 ${box}`} />
-          </div>
-        </div>
-      )}
-      {layout === "compact" && (
-        <div className="mx-auto flex h-full w-1/3 flex-col gap-1">
-          <div className={`flex-1 ${box}`} />
-          <div className={`h-2 ${box}`} />
-        </div>
-      )}
-    </div>
-  );
-}
-
 function Settings() {
   const { currency, setCurrency, rate } = useCurrency();
-  const { preferredLayout, setLayout, forcedCompact, goal, setGoal } =
-    usePreferences();
+  const { goal, setGoal } = usePreferences();
   const { theme, mode } = useTheme();
   const { t } = useTranslation();
   const [goalText, setGoalText] = useState(String(goal));
@@ -111,55 +58,6 @@ function Settings() {
     <div>
       <h2 className="text-2xl font-bold">{t("settings.title")}</h2>
 
-      <div className="mt-8 max-w-3xl">
-        <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
-          {t("settings.layout.label")}
-        </h3>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {t("settings.layout.description")}
-        </p>
-        <div
-          role="radiogroup"
-          aria-label={t("settings.layout.label")}
-          className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {LAYOUTS.map((l) => {
-            const selected = l === preferredLayout;
-            return (
-              <button
-                key={l}
-                role="radio"
-                aria-checked={selected}
-                onClick={() => setLayout(l)}
-                className={`rounded-xl border p-3 text-left transition-colors ${
-                  selected
-                    ? "border-violet-500 bg-violet-50 dark:bg-violet-500/15"
-                    : "border-gray-200 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
-                }`}
-              >
-                <Wireframe layout={l} />
-                <div className="mt-2 flex items-center justify-between text-sm font-semibold">
-                  {t(`settings.layout.options.${l}.name`)}
-                  {selected && (
-                    <Check
-                      size={16}
-                      className="text-violet-600 dark:text-violet-300"
-                    />
-                  )}
-                </div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">
-                  {t(`settings.layout.options.${l}.hint`)}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          {forcedCompact
-            ? t("settings.layout.forcedNote")
-            : t("settings.layout.mobileNote")}
-        </p>
-      </div>
 
       <div className="mt-8 max-w-sm">
         <label
