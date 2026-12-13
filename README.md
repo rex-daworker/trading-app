@@ -10,6 +10,10 @@ Built with React + TypeScript, Firebase, and TanStack Query.
 
 _Reviewed by a senior engineer — 8.3/10 for code quality and architecture._
 
+[![CI](https://github.com/rex-daworker/trading-app/actions/workflows/ci.yml/badge.svg)](https://github.com/rex-daworker/trading-app/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-Vercel-black?logo=vercel)](https://trading-app-rose-delta.vercel.app)
+![Node](https://img.shields.io/badge/node-20.19%2B-339933?logo=node.js&logoColor=white)
+
 </div>
 
 ---
@@ -80,16 +84,23 @@ TradeFlow separates **server state** from **application state**:
 
 ## DevOps & Deployment
 
-- **Containerized** — multi-stage Docker build (~93MB final image), with nginx serving the production build.
-- **CI/CD** — GitHub Actions pipeline runs lint and build on every push, securely injecting Firebase and Finnhub secrets.
-- **Kubernetes** — deployed locally via `kind`, running a 2-replica Deployment behind a NodePort Service, accessible through `kubectl port-forward`.
-- **Live deployment** — hosted on Vercel with SPA routing configured via `vercel.json`.
+```
+ push / PR ──► GitHub Actions (lint · test · build) ──► merge to main ──► Vercel auto-deploy ──► live site
+      └──────► Jenkins (self-hosted) ──► SonarQube gate ──► scans ──► package ──► Nexus
+ Docker image (multi-stage, nginx) ──► kind cluster (2 replicas) for local Kubernetes
+```
+
+- **Containerized** — multi-stage Docker build (Node build stage, then `nginx:alpine`), with SPA routing in `nginx.conf`. Because Vite inlines `VITE_*` variables at build time, they are passed as Docker build args (see below).
+- **CI (GitHub Actions)** — `.github/workflows/ci.yml` runs lint, tests and the production build on every push and pull request to `main`, injecting secrets from GitHub Secrets. Node 20, npm cache enabled.
+- **CI/CD (Jenkins)** — the `Jenkinsfile` runs on a self-hosted Jenkins + SonarQube + Nexus stack: install → test → build → SonarQube analysis → quality gate → dependency audit → secret scan (Gitleaks) → vulnerability scan (Trivy) → package → publish the build artifact to Nexus. The audit and scan stages report findings without failing the build.
+- **Kubernetes** — deployed locally via `kind`: a 2-replica Deployment behind a NodePort Service, reached through `kubectl port-forward`.
+- **Live deployment** — hosted on Vercel (auto-deploys from `main`), with SPA routing configured via `vercel.json`.
 
 ## Getting started
 
 ### Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 20.19+ (or 22.12+) and npm — required by Vite 8; `.nvmrc` pins Node 20
 - A Firebase project (Authentication + Firestore enabled)
 - A free Finnhub API key
 
@@ -114,6 +125,7 @@ VITE_FIREBASE_API_KEY=your_firebase_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=your_project_id
 VITE_FIREBASE_APP_ID=your_firebase_app_id
+VITE_ALPHAVANTAGE_KEY=your_alphavantage_key   # daily candlestick charts (free tier: 25 calls/day)
 ```
 
 ### Firestore security rules
@@ -141,16 +153,29 @@ service cloud.firestore {
 ### Running with Docker
 
 ```bash
-docker build -t tradeflow .
+# Vite bakes VITE_* values in at build time, so pass them as build args.
+# Without them the app builds fine but shows a blank page (auth/invalid-api-key).
+set -a && source .env.local && set +a
+docker build -t tradeflow \
+  --build-arg VITE_FINNHUB_KEY \
+  --build-arg VITE_FIREBASE_API_KEY \
+  --build-arg VITE_FIREBASE_AUTH_DOMAIN \
+  --build-arg VITE_FIREBASE_PROJECT_ID \
+  --build-arg VITE_FIREBASE_APP_ID \
+  --build-arg VITE_ALPHAVANTAGE_KEY .
 docker run -p 8080:80 tradeflow
 ```
+
+Or let Compose read `.env.local` for you: `docker compose --env-file .env.local up --build`.
 
 ### Running on Kubernetes (local `kind` cluster)
 
 ```bash
+docker build -t tradeflow:latest .        # with the build args from the Docker section
 kind create cluster --name tradeflow
+kind load docker-image tradeflow:latest --name tradeflow
 kubectl apply -f k8s/
-kubectl port-forward svc/tradeflow 8080:80
+kubectl port-forward service/tradeflow-service 8081:80
 ```
 
 ## Project structure
@@ -177,7 +202,6 @@ TradeFlow is a **paper-trading simulator built for education and portfolio purpo
 The original build plan — persisted transaction history, real historical price charts, and automated tests — is complete. Under consideration for later:
 
 - Commodity price data (oil, gold, silver) via a dedicated provider; Finnhub's quote endpoint only reliably covers US-listed equities, not commodities or non-US exchanges.
-- Wiring the test suite into the existing CI pipeline (`.github/workflows/ci.yml` currently runs lint and build, not tests).
 
 ---
 
