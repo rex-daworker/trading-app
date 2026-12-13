@@ -14,7 +14,8 @@
     "toast": {
       "nameRequired": "Nimi ei voi olla tyhjä",
       "updated": "Profiili päivitetty",
-      "saveFailed": "Tallennus epäonnistui"
+      "saveFailed": "Tallennus epäonnistui",
+      "fixErrors": "Korjaa korostetut kentät"
     }
   },
   "auth": {
@@ -45,7 +46,9 @@
       "generic": "Jokin meni pieleen."
     }
   },
-  "app": { "title": "TradeFlow — Paperikaupankäynti" },
+  "app": {
+    "title": "TradeFlow — Paperikaupankäynti"
+  },
   "dashboard": {
     "title": "Kojelauta",
     "subtitle": "Valvontalistasi — reaaliaikaiset hinnat",
@@ -85,9 +88,12 @@
       "errors": {
         "invalidQty": "Syötä positiivinen määrä",
         "insufficientCash": "Ei tarpeeksi käteistä",
-        "tradeFailed": "Kauppa epäonnistui"
+        "tradeFailed": "Kauppa epäonnistui",
+        "noPrice": "Hintaa ei saatavilla"
       },
-      "boughtToast": "Ostettu {{shares}} {{symbol}}"
+      "boughtToast": "Ostettu {{shares}} {{symbol}}",
+      "buying": "Ostetaan…",
+      "qtyAria": "Ostettavien {{symbol}}-osakkeiden määrä"
     },
     "alertBell": {
       "setAlertAria": "Aseta hintahälytys",
@@ -96,10 +102,74 @@
       "above": "Yli",
       "below": "Alle",
       "targetPlaceholder": "esim. {{price}}",
-      "setAlert": "Aseta hälytys"
+      "setAlert": "Aseta hälytys",
+      "saving": "Tallennetaan…",
+      "targetAria": "Tavoitehinta: {{symbol}}",
+      "errors": {
+        "aboveTooLow": "Ylärajan on oltava nykyhintaa korkeampi",
+        "belowTooHigh": "Alarajan on oltava nykyhintaa matalampi",
+        "duplicate": "Sinulla on jo tämä hälytys",
+        "saveFailed": "Hälytystä ei voitu tallentaa"
+      }
+    },
+    "summary": {
+      "portfolio": "Salkku",
+      "today": "Tänään",
+      "allTime": "Kokonaistuotto",
+      "cash": "Käteinen",
+      "live": "Live",
+      "updated": "Päivitetty {{time}}",
+      "sessionChart": "Arvo tämän istunnon aikana",
+      "sessionCollecting": "Kerätään dataa. Kaavio täyttyy hintojen päivittyessä.",
+      "heatmap": "Positiot",
+      "heatmapHint": "Koko kertoo osuuden salkusta. Väri kertoo päivän muutoksen.",
+      "heatmapEmpty": "Ei positioita vielä. Osta osake nähdäksesi sen tässä.",
+      "goalTitle": "Tavoite: {{goal}}",
+      "goalAria": "{{pct}} % matkasta tavoitteeseen",
+      "goalToGo": "{{amount}} jäljellä",
+      "goalReached": "Tavoite saavutettu.",
+      "recapTitle": "Tänään lyhyesti",
+      "recapNone": "Ei positioita vielä. Osta ensimmäinen osakkeesi aloittaaksesi seurannan.",
+      "recapUp": "Salkkusi on tänään {{amount}} plussalla.",
+      "recapDown": "Salkkusi on tänään {{amount}} miinuksella.",
+      "recapFlat": "Salkkusi on tänään ennallaan.",
+      "recapBest": "Paras liikkuja: {{symbol}} {{change}}.",
+      "recapAlerts_one": "{{count}} hintahälytys seuraa.",
+      "recapAlerts_other": "{{count}} hintahälytystä seuraa.",
+      "sharesHeld": "{{count}} omistuksessa"
+    },
+    "terminal": {
+      "tickerAria": "Seurantalistan kurssit",
+      "watchlist": "Seurantalista",
+      "src": "Kurssit: Finnhub",
+      "symbol": "Tunnus",
+      "last": "Viim.",
+      "change": "Muutos",
+      "qty": "Kpl",
+      "weight": "Paino",
+      "chartTitle": "{{symbol}} päiväkynttilät",
+      "tabs": {
+        "positions": "Positiot",
+        "alerts": "Hälytykset",
+        "history": "Historia"
+      }
+    },
+    "command": {
+      "subtitle": "Paina Ctrl K missä tahansa käydäksesi kauppaa, hakeaksesi tai siirtyäksesi sivulle.",
+      "recentTrades": "Viimeisimmät kaupat"
+    },
+    "sellControl": {
+      "sell": "Myy",
+      "selling": "Myydään…",
+      "qtyPlaceholder": "Määrä",
+      "qtyAria": "Myytävien {{symbol}}-osakkeiden määrä",
+      "soldToast": "Myyty {{shares}} {{symbol}}",
+      "errors": {
+        "noPrice": "Hintaa ei saatavilla",
+        "tradeFailed": "Kauppa epäonnistui"
+      }
     }
   },
-
   "analytics": {
     "title": "Analytiikka",
     "subtitle": "Paperikaupankäyntisalkkusi",
@@ -177,7 +247,51 @@
       "label": "Ilmoitukset",
       "enabled": "Selainilmoitukset ovat käytössä.",
       "prompt": "Ota selainilmoitukset käyttöön saadaksesi hälytyksen, kun hintatavoite saavutetaan.",
-      "enableButton": "Ota ilmoitukset käyttöön"
+      "enableButton": "Ota ilmoitukset käyttöön",
+      "unsupported": "Tämä selain ei tue ilmoituksia.",
+      "denied": "Ilmoitukset on estetty. Salli ne tälle sivustolle selaimen asetuksista."
+    },
+    "layout": {
+      "label": "Ulkoasu",
+      "description": "Valitse, miltä TradeFlow näyttää ja tuntuu. Valinta tallentuu tähän selaimeen.",
+      "options": {
+        "glass": {
+          "name": "Glass",
+          "hint": "Sivupalkki, kaaviot ja lämpökartta"
+        },
+        "terminal": {
+          "name": "Terminal",
+          "hint": "Tiivis, tumma, näppäimistöystävällinen"
+        },
+        "command": {
+          "name": "Command",
+          "hint": "Haku ja komennot edellä"
+        },
+        "compact": {
+          "name": "Compact",
+          "hint": "Yksi sarake, peukalolle sopiva"
+        }
+      },
+      "mobileNote": "Puhelimissa käytetään aina Compact-ulkoasua, jotta kaikki pysyy käden ulottuvilla.",
+      "forcedNote": "Näyttösi on kapea, joten käytössä on Compact. Tallennettu valintasi palaa leveämmällä näytöllä."
+    },
+    "goal": {
+      "label": "Salkun tavoite",
+      "note": "Kojelaudan tavoiterengas ja -palkki seuraavat edistymistä 100 000:sta tähän summaan (USD)."
+    },
+    "theme": {
+      "label": "Ulkoasu",
+      "note": "Valinta muistetaan tällä laitteella.",
+      "systemNote": "Seuraa tietokonettasi, jonka asetus on nyt {{resolved}}.",
+      "options": {
+        "light": "Vaalea",
+        "dark": "Tumma",
+        "system": "Seuraa tietokonetta"
+      }
+    },
+    "language": {
+      "label": "Kieli",
+      "note": "Valinta muistetaan tällä laitteella."
     }
   },
   "nav": {
@@ -202,5 +316,75 @@
       "confirmLabel": "Kirjaudu ulos",
       "cancelLabel": "Peruuta"
     }
+  },
+  "shell": {
+    "lightMode": "Vaalea tila",
+    "darkMode": "Tumma tila",
+    "openMenu": "Avaa valikko",
+    "trade": "Kauppa",
+    "account": "Tili"
+  },
+  "palette": {
+    "title": "Komentopaletti",
+    "placeholder": "Hae osaketta tai kirjoita komento, esim. buy NVDA 10",
+    "open": "Avaa komentopaletti",
+    "shortcut": "Ctrl K",
+    "buy": "Osta",
+    "sell": "Myy",
+    "setAlert": "Aseta hälytys:",
+    "goTo": "Siirry sivulle",
+    "noResults": "Ei osumia. Kokeile tunnusta tai yrityksen nimeä.",
+    "tryTitle": "Kokeile näitä",
+    "paperNote": "Kaikki kaupat ovat harjoituskauppoja virtuaalirahalla.",
+    "hint": {
+      "navigate": "↑↓ liiku",
+      "select": "Enter valitse",
+      "confirmNote": "Mitään ei osteta ennen vahvistusta"
+    },
+    "ticket": {
+      "title": "Toimeksianto",
+      "paper": "Harjoituskauppa",
+      "quantity": "Määrä",
+      "estimate": "Arvioitu hinta",
+      "cashAfter": "Käteinen jälkeen",
+      "held": "Omistetut osakkeet",
+      "back": "Takaisin",
+      "confirmBuy": "Vahvista harjoitusosto",
+      "confirmSell": "Vahvista harjoitusmyynti",
+      "boughtToast": "Ostettu {{shares}} {{symbol}} (harjoitus)",
+      "soldToast": "Myyty {{shares}} {{symbol}} (harjoitus)",
+      "errors": {
+        "invalidQty": "Syötä osakkeiden määrä kokonaislukuna, suurempi kuin nolla.",
+        "noPrice": "Tälle osakkeelle ei ole nyt hintaa.",
+        "insufficientCash": "Käteistä ei ole riittävästi.",
+        "notEnoughShares": "Sinulla ei ole niin montaa osaketta.",
+        "tradeFailed": "Kauppa epäonnistui. Yritä uudelleen."
+      }
+    }
+  },
+  "validation": {
+    "qtyRequired": "Syötä määrä",
+    "qtyNotANumber": "Määrän on oltava numero",
+    "qtyWholeShares": "Vain kokonaisia osakkeita",
+    "qtyPositive": "Määrän on oltava vähintään 1",
+    "qtyTooMany": "Liian suuri määrä",
+    "priceRequired": "Syötä hinta",
+    "priceNotANumber": "Hinnan on oltava numero",
+    "pricePositive": "Hinnan on oltava yli 0",
+    "priceDecimals": "Käytä enintään kahta desimaalia",
+    "goalRequired": "Syötä tavoite",
+    "goalNotANumber": "Tavoitteen on oltava numero",
+    "goalPositive": "Tavoitteen on oltava yli 0",
+    "goalTooLarge": "Tavoite on epärealistisen suuri",
+    "dobFormat": "Syötä kelvollinen päivämäärä",
+    "dobFuture": "Syntymäaika ei voi olla tulevaisuudessa",
+    "dobTooOld": "Syötä vuosi 1900 jälkeen",
+    "nameRequired": "Nimi ei voi olla tyhjä",
+    "nameTooLong": "Nimi on liian pitkä",
+    "addressTooLong": "Osoite on liian pitkä",
+    "emailRequired": "Syötä sähköpostiosoitteesi",
+    "emailFormat": "Tämä ei näytä sähköpostiosoitteelta",
+    "passwordRequired": "Syötä salasanasi",
+    "passwordTooShort": "Salasanan on oltava vähintään 6 merkkiä"
   }
 }

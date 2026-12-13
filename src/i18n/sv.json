@@ -14,7 +14,8 @@
     "toast": {
       "nameRequired": "Namnet får inte vara tomt",
       "updated": "Profil uppdaterad",
-      "saveFailed": "Kunde inte spara"
+      "saveFailed": "Kunde inte spara",
+      "fixErrors": "Korrigera de markerade fälten"
     }
   },
   "auth": {
@@ -45,7 +46,9 @@
       "generic": "Något gick fel."
     }
   },
-  "app": { "title": "TradeFlow — Pappershandel" },
+  "app": {
+    "title": "TradeFlow — Pappershandel"
+  },
   "dashboard": {
     "title": "Översikt",
     "subtitle": "Din bevakningslista — live-priser",
@@ -85,9 +88,12 @@
       "errors": {
         "invalidQty": "Ange ett positivt antal",
         "insufficientCash": "Otillräckliga kontanter",
-        "tradeFailed": "Affären misslyckades"
+        "tradeFailed": "Affären misslyckades",
+        "noPrice": "Inget pris tillgängligt"
       },
-      "boughtToast": "Köpte {{shares}} {{symbol}}"
+      "boughtToast": "Köpte {{shares}} {{symbol}}",
+      "buying": "Köper…",
+      "qtyAria": "Antal {{symbol}}-aktier att köpa"
     },
     "alertBell": {
       "setAlertAria": "Ange prisvarning",
@@ -96,7 +102,72 @@
       "above": "Över",
       "below": "Under",
       "targetPlaceholder": "t.ex. {{price}}",
-      "setAlert": "Ange varning"
+      "setAlert": "Ange varning",
+      "saving": "Sparar…",
+      "targetAria": "Målpris för {{symbol}}",
+      "errors": {
+        "aboveTooLow": "Ett mål över måste vara högre än nuvarande pris",
+        "belowTooHigh": "Ett mål under måste vara lägre än nuvarande pris",
+        "duplicate": "Du har redan den varningen",
+        "saveFailed": "Kunde inte spara varningen"
+      }
+    },
+    "summary": {
+      "portfolio": "Portfölj",
+      "today": "Idag",
+      "allTime": "Totalt",
+      "cash": "Kontanter",
+      "live": "Live",
+      "updated": "Uppdaterad {{time}}",
+      "sessionChart": "Värde under sessionen",
+      "sessionCollecting": "Samlar in data. Diagrammet fylls på när priserna uppdateras.",
+      "heatmap": "Innehav",
+      "heatmapHint": "Storleken visar andel av portföljen. Färgen visar dagens rörelse.",
+      "heatmapEmpty": "Inga innehav än. Köp en aktie för att se den här.",
+      "goalTitle": "Mål: {{goal}}",
+      "goalAria": "{{pct}} % av vägen till ditt mål",
+      "goalToGo": "{{amount}} kvar",
+      "goalReached": "Målet är nått.",
+      "recapTitle": "Idag i korthet",
+      "recapNone": "Inga innehav än. Köp din första aktie för att börja följa den.",
+      "recapUp": "Din portfölj är upp {{amount}} idag.",
+      "recapDown": "Din portfölj är ner {{amount}} idag.",
+      "recapFlat": "Din portfölj är oförändrad idag.",
+      "recapBest": "Bäst idag: {{symbol}} {{change}}.",
+      "recapAlerts_one": "{{count}} prislarm bevakar.",
+      "recapAlerts_other": "{{count}} prislarm bevakar.",
+      "sharesHeld": "{{count}} i innehav"
+    },
+    "terminal": {
+      "tickerAria": "Bevakningslistans kurser",
+      "watchlist": "Bevakningslista",
+      "src": "Kurser: Finnhub",
+      "symbol": "Symbol",
+      "last": "Senast",
+      "change": "Förändring",
+      "qty": "Antal",
+      "weight": "Vikt",
+      "chartTitle": "{{symbol}} dagsljus",
+      "tabs": {
+        "positions": "Innehav",
+        "alerts": "Larm",
+        "history": "Historik"
+      }
+    },
+    "command": {
+      "subtitle": "Tryck Ctrl K var som helst för att handla, söka eller hoppa till en sida.",
+      "recentTrades": "Senaste affärer"
+    },
+    "sellControl": {
+      "sell": "Sälj",
+      "selling": "Säljer…",
+      "qtyPlaceholder": "Antal",
+      "qtyAria": "Antal {{symbol}}-aktier att sälja",
+      "soldToast": "Sålde {{shares}} {{symbol}}",
+      "errors": {
+        "noPrice": "Inget pris tillgängligt",
+        "tradeFailed": "Affären misslyckades"
+      }
     }
   },
   "analytics": {
@@ -176,7 +247,51 @@
       "label": "Aviseringar",
       "enabled": "Webbläsaraviseringar är aktiverade.",
       "prompt": "Aktivera webbläsaraviseringar för att bli varnad när ett prismål nås.",
-      "enableButton": "Aktivera aviseringar"
+      "enableButton": "Aktivera aviseringar",
+      "unsupported": "Den här webbläsaren stöder inte notiser.",
+      "denied": "Notiser är blockerade. Tillåt dem för den här webbplatsen i webbläsarens inställningar."
+    },
+    "layout": {
+      "label": "Layout",
+      "description": "Välj hur TradeFlow ser ut och känns. Ditt val sparas i den här webbläsaren.",
+      "options": {
+        "glass": {
+          "name": "Glass",
+          "hint": "Sidofält, diagram och värmekarta"
+        },
+        "terminal": {
+          "name": "Terminal",
+          "hint": "Tät, mörk, tangentbordsvänlig"
+        },
+        "command": {
+          "name": "Command",
+          "hint": "Sök och kommandon först"
+        },
+        "compact": {
+          "name": "Compact",
+          "hint": "En kolumn, tummvänlig"
+        }
+      },
+      "mobileNote": "På mobiler används alltid Compact-layouten så att allt är nåbart.",
+      "forcedNote": "Din skärm är smal, så Compact används. Ditt sparade val återkommer på en bredare skärm."
+    },
+    "goal": {
+      "label": "Portföljmål",
+      "note": "Målringen och målfältet på din översikt följer framstegen från 100 000 till detta belopp (USD)."
+    },
+    "theme": {
+      "label": "Utseende",
+      "note": "Valet sparas på den här enheten.",
+      "systemNote": "Följer din dator, som just nu är inställd på {{resolved}}.",
+      "options": {
+        "light": "Ljust",
+        "dark": "Mörkt",
+        "system": "Följ min dator"
+      }
+    },
+    "language": {
+      "label": "Språk",
+      "note": "Valet sparas på den här enheten."
     }
   },
   "nav": {
@@ -201,5 +316,75 @@
       "confirmLabel": "Logga ut",
       "cancelLabel": "Avbryt"
     }
+  },
+  "shell": {
+    "lightMode": "Ljust läge",
+    "darkMode": "Mörkt läge",
+    "openMenu": "Öppna menyn",
+    "trade": "Handla",
+    "account": "Konto"
+  },
+  "palette": {
+    "title": "Kommandopalett",
+    "placeholder": "Sök en aktie eller skriv ett kommando, t.ex. buy NVDA 10",
+    "open": "Öppna kommandopaletten",
+    "shortcut": "Ctrl K",
+    "buy": "Köp",
+    "sell": "Sälj",
+    "setAlert": "Sätt larm för",
+    "goTo": "Gå till sida",
+    "noResults": "Inga träffar. Prova en ticker eller ett företagsnamn.",
+    "tryTitle": "Prova något av detta",
+    "paperNote": "Alla affärer är övningsaffärer med virtuella pengar.",
+    "hint": {
+      "navigate": "↑↓ flytta",
+      "select": "Enter välj",
+      "confirmNote": "Inget handlas förrän du bekräftar"
+    },
+    "ticket": {
+      "title": "Orderkvitto",
+      "paper": "Övningsaffär",
+      "quantity": "Antal",
+      "estimate": "Beräknad kostnad",
+      "cashAfter": "Kontanter efter",
+      "held": "Aktier du äger",
+      "back": "Tillbaka",
+      "confirmBuy": "Bekräfta övningsköp",
+      "confirmSell": "Bekräfta övningsförsäljning",
+      "boughtToast": "Köpte {{shares}} {{symbol}} (övning)",
+      "soldToast": "Sålde {{shares}} {{symbol}} (övning)",
+      "errors": {
+        "invalidQty": "Ange ett heltal över noll.",
+        "noPrice": "Det finns inget livepris för aktien just nu.",
+        "insufficientCash": "Du har inte tillräckligt med kontanter.",
+        "notEnoughShares": "Du äger inte så många aktier.",
+        "tradeFailed": "Affären misslyckades. Försök igen."
+      }
+    }
+  },
+  "validation": {
+    "qtyRequired": "Ange ett antal",
+    "qtyNotANumber": "Antalet måste vara ett tal",
+    "qtyWholeShares": "Endast hela aktier",
+    "qtyPositive": "Antalet måste vara minst 1",
+    "qtyTooMany": "Det är fler än du kan handla",
+    "priceRequired": "Ange ett pris",
+    "priceNotANumber": "Priset måste vara ett tal",
+    "pricePositive": "Priset måste vara över 0",
+    "priceDecimals": "Högst två decimaler",
+    "goalRequired": "Ange ett mål",
+    "goalNotANumber": "Målet måste vara ett tal",
+    "goalPositive": "Målet måste vara över 0",
+    "goalTooLarge": "Det målet är orealistiskt stort",
+    "dobFormat": "Ange ett giltigt datum",
+    "dobFuture": "Födelsedatum kan inte vara i framtiden",
+    "dobTooOld": "Ange ett år efter 1900",
+    "nameRequired": "Namnet kan inte vara tomt",
+    "nameTooLong": "Namnet är för långt",
+    "addressTooLong": "Adressen är för lång",
+    "emailRequired": "Ange din e-postadress",
+    "emailFormat": "Det ser inte ut som en e-postadress",
+    "passwordRequired": "Ange ditt lösenord",
+    "passwordTooShort": "Lösenordet måste vara minst 6 tecken"
   }
 }

@@ -1,4 +1,5 @@
 import { calculateBuy, calculateSell } from "../lib/portfolio";
+import { STARTING_CASH } from "../lib/summary";
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -11,8 +12,6 @@ import {
 } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuth } from "./AuthContext";
-
-const STARTING_CASH = 100000;
 
 export interface Holding {
   symbol: string;
