@@ -1,81 +1,144 @@
+import { useMemo } from "react";
+import { Command } from "lucide-react";
 import { useTrades } from "../hooks/useTrades";
 import { useCurrency } from "../context/CurrencyContext";
+import { usePalette } from "../context/PaletteContext";
 import { useTranslation } from "react-i18next";
+import { groupTradesByDay, summarizeTrades } from "../lib/history";
+import {
+  EmptyState,
+  PageHeading,
+  Panel,
+  Stat,
+  StatBand,
+  Table,
+  Td,
+  TerminalButton,
+} from "../components/terminal/Panel";
 
-function formatDate(ts: number) {
-  return new Date(ts).toLocaleString(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
+function formatTime(ts: number) {
+  return new Date(ts).toLocaleTimeString(undefined, { timeStyle: "short" });
+}
+
+function formatDay(day: string) {
+  return new Date(`${day}T00:00:00`).toLocaleDateString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   });
 }
 
 function History() {
   const { trades, loading } = useTrades();
   const { format } = useCurrency();
+  const { openPalette } = usePalette();
   const { t } = useTranslation();
+
+  const summary = useMemo(() => summarizeTrades(trades), [trades]);
+  const days = useMemo(() => groupTradesByDay(trades), [trades]);
 
   if (loading) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">
-  {t("history.loading")}
-</p>
+      <div>
+        <PageHeading title={t("history.title")} />
+        <p className="text-xs text-[var(--tm-dim)]">{t("history.loading")}</p>
+      </div>
+    );
+  }
+
+  if (trades.length === 0) {
+    return (
+      <div>
+        <PageHeading
+          title={t("history.title")}
+          subtitle={t("history.subtitle")}
+        />
+        <EmptyState
+          title={t("history.emptyTitle")}
+          body={t("history.emptyBody")}
+          action={
+            <TerminalButton onClick={() => openPalette("buy ")}>
+              <Command size={13} />
+              {t("history.emptyCta")}
+            </TerminalButton>
+          }
+        />
+      </div>
     );
   }
 
   return (
     <div>
-     <h2 className="text-2xl font-bold">{t("history.title")}</h2>
-<p className="mt-1 text-gray-500 dark:text-gray-400">
-  {t("history.subtitle")}
-</p>
+      <PageHeading
+        title={t("history.title")}
+        subtitle={t("history.subtitle")}
+      />
 
-      {trades.length === 0 ? (
-        <p className="mt-8 text-gray-500 dark:text-gray-400">
-          {t("history.empty")}
-        </p>
-      ) : (
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500 dark:border-gray-700 dark:text-gray-400">
-                <th className="py-2 pr-4">{t("history.columns.date")}</th>
-<th className="py-2 pr-4">{t("history.columns.symbol")}</th>
-<th className="py-2 pr-4">{t("history.columns.type")}</th>
-<th className="py-2 pr-4">{t("history.columns.shares")}</th>
-<th className="py-2 pr-4">{t("history.columns.price")}</th>
-<th className="py-2 pr-4">{t("history.columns.total")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trades.map((trade) => (
-  <tr
-    key={trade.id}
-    className="border-b border-gray-100 dark:border-gray-800"
-  >
-    <td className="py-2 pr-4 text-gray-500 dark:text-gray-400">
-      {formatDate(trade.timestamp)}
-    </td>
-    <td className="py-2 pr-4 font-medium">{trade.symbol}</td>
-    <td className="py-2 pr-4">
-      <span
-        className={`rounded-md px-2 py-0.5 text-xs font-medium ${
-          trade.type === "buy"
-            ? "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-400"
-            : "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-400"
-        }`}
-      >
-        {trade.type === "buy" ? t("history.buy") : t("history.sell")}
-      </span>
-    </td>
-    <td className="py-2 pr-4">{trade.shares}</td>
-    <td className="py-2 pr-4">{format(trade.price)}</td>
-    <td className="py-2 pr-4">{format(trade.total)}</td>
-  </tr>
-))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <StatBand>
+        <Stat label={t("history.stats.trades")}>{summary.count}</Stat>
+        <Stat label={t("history.stats.symbols")}>{summary.symbols}</Stat>
+        <Stat label={t("history.stats.invested")}>
+          {format(summary.invested)}
+        </Stat>
+        <Stat label={t("history.stats.realised")}>
+          {format(summary.realised)}
+        </Stat>
+      </StatBand>
+
+      <div className="space-y-4">
+        {days.map(({ day, trades: dayTrades }) => (
+          <Panel
+            key={day}
+            title={formatDay(day)}
+            meta={t("history.tradeCount", { count: dayTrades.length })}
+            flush
+          >
+            <Table
+              columns={[
+                t("history.columns.time"),
+                t("history.columns.type"),
+                t("history.columns.symbol"),
+                t("history.columns.shares"),
+                t("history.columns.price"),
+                t("history.columns.total"),
+              ]}
+              numeric={[3, 4, 5]}
+            >
+              {dayTrades.map((trade) => {
+                const buy = trade.type === "buy";
+                return (
+                  <tr key={trade.id} className="hover:bg-[var(--tm-hover)]">
+                    <Td className="text-[var(--tm-dim)]">
+                      {formatTime(trade.timestamp)}
+                    </Td>
+                    <Td>
+                      {/* Arrow and word together: direction never rests on colour. */}
+                      <span
+                        className={
+                          buy ? "text-[var(--tm-up)]" : "text-[var(--tm-down)]"
+                        }
+                      >
+                        {buy ? "▲" : "▼"}{" "}
+                        {buy ? t("history.buy") : t("history.sell")}
+                      </span>
+                    </Td>
+                    <Td className="text-[var(--tm-accent-text)]">
+                      {trade.symbol}
+                    </Td>
+                    <Td numeric>{trade.shares}</Td>
+                    <Td numeric>{format(trade.price)}</Td>
+                    <Td numeric>
+                      {buy ? "−" : "+"}
+                      {format(trade.total)}
+                    </Td>
+                  </tr>
+                );
+              })}
+            </Table>
+          </Panel>
+        ))}
+      </div>
     </div>
   );
 }

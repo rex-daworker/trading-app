@@ -207,14 +207,30 @@
       "pl": "Vinst/förlust",
       "sell": "Sälj"
     },
-    "noMatch": "Inga innehav matchar \"{{search}}\""
+    "noMatch": "Inga innehav matchar \"{{search}}\"",
+    "emptyTitle": "Inga innehav"
   },
   "alerts": {
     "title": "Varningar",
     "subtitle": "Hantera dina prisvarningar",
     "empty": "Inga varningar inställda än. Expandera en aktie på Översikt för att lägga till en.",
     "triggered": "utlöst",
-    "remove": "Ta bort"
+    "remove": "Ta bort",
+    "emptyTitle": "Inga prisvarningar",
+    "newAlert": "Ny varning",
+    "emptyBody": "Sätt ett mål på valfri symbol. Tryck Ctrl+K och skriv ”alert aapl”.",
+    "emptyCta": "Öppna kommandopaletten",
+    "conditionAbove": "Stiger över",
+    "conditionBelow": "Faller under",
+    "groups": {
+      "waitingTitle": "Aktiv",
+      "triggeredTitle": "Utlöst"
+    },
+    "columns": {
+      "symbol": "Symbol",
+      "condition": "Villkor",
+      "target": "Mål"
+    }
   },
   "history": {
     "title": "Historik",
@@ -227,10 +243,21 @@
       "type": "Typ",
       "shares": "Aktier",
       "price": "Pris",
-      "total": "Totalt"
+      "total": "Totalt",
+      "time": "Tid"
     },
     "buy": "Köp",
-    "sell": "Sälj"
+    "sell": "Sälj",
+    "emptyTitle": "Inga affärer än",
+    "emptyBody": "Köp något från instrumentpanelen, eller tryck Ctrl+K och skriv t.ex. ”buy nvda 10”. Varje affär dyker upp här.",
+    "emptyCta": "Öppna kommandopaletten",
+    "tradeCount": "{{count}} affärer",
+    "stats": {
+      "trades": "Affärer",
+      "symbols": "Symboler",
+      "invested": "Köpt",
+      "realised": "Sålt"
+    }
   },
   "news": {
     "title": "Nyheter",
@@ -244,7 +271,8 @@
       "justNow": "just nu",
       "hoursAgo": "{{hours}} tim sedan",
       "daysAgo": "{{days}} d sedan"
-    }
+    },
+    "emptyTitle": "Bevakningslistan tom"
   },
   "settings": {
     "title": "Inställningar",
@@ -315,7 +343,12 @@
     "darkMode": "Mörkt läge",
     "openMenu": "Öppna menyn",
     "trade": "Handla",
-    "account": "Konto"
+    "account": "Konto",
+    "status": {
+      "source": "Live · Finnhub-kurser, Alpha Vantage-ljus",
+      "paper": "Övningshandel · virtuella pengar",
+      "keys": "Ctrl+K kommandopalett"
+    }
   },
   "palette": {
     "title": "Kommandopalett",

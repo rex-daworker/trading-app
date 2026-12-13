@@ -207,14 +207,30 @@
       "pl": "Tulos",
       "sell": "Myy"
     },
-    "noMatch": "Ei osumia haulle \"{{search}}\""
+    "noMatch": "Ei osumia haulle \"{{search}}\"",
+    "emptyTitle": "Ei positioita"
   },
   "alerts": {
     "title": "Hälytykset",
     "subtitle": "Hallitse hintahälytyksiäsi",
     "empty": "Hälytyksiä ei ole vielä asetettu. Laajenna osake kojelaudalla lisätäksesi yhden.",
     "triggered": "lauennut",
-    "remove": "Poista"
+    "remove": "Poista",
+    "emptyTitle": "Ei hälytyksiä",
+    "newAlert": "Uusi hälytys",
+    "emptyBody": "Aseta tavoitehinta mille tahansa tunnukselle. Paina Ctrl+K ja kirjoita ”alert aapl”.",
+    "emptyCta": "Avaa komentopaletti",
+    "conditionAbove": "Nousee yli",
+    "conditionBelow": "Laskee alle",
+    "groups": {
+      "waitingTitle": "Viritetty",
+      "triggeredTitle": "Lauennut"
+    },
+    "columns": {
+      "symbol": "Tunnus",
+      "condition": "Ehto",
+      "target": "Tavoite"
+    }
   },
   "history": {
     "title": "Historia",
@@ -227,10 +243,21 @@
       "type": "Tyyppi",
       "shares": "Osakkeet",
       "price": "Hinta",
-      "total": "Yhteensä"
+      "total": "Yhteensä",
+      "time": "Aika"
     },
     "buy": "Osta",
-    "sell": "Myy"
+    "sell": "Myy",
+    "emptyTitle": "Ei vielä kauppoja",
+    "emptyBody": "Osta jotain työpöydältä tai paina Ctrl+K ja kirjoita esimerkiksi ”buy nvda 10”. Jokainen kauppa näkyy täällä.",
+    "emptyCta": "Avaa komentopaletti",
+    "tradeCount": "{{count}} kauppaa",
+    "stats": {
+      "trades": "Kauppoja",
+      "symbols": "Tunnuksia",
+      "invested": "Ostettu",
+      "realised": "Myyty"
+    }
   },
   "news": {
     "title": "Uutiset",
@@ -244,7 +271,8 @@
       "justNow": "juuri nyt",
       "hoursAgo": "{{hours}} t sitten",
       "daysAgo": "{{days}} pv sitten"
-    }
+    },
+    "emptyTitle": "Seurantalista tyhjä"
   },
   "settings": {
     "title": "Asetukset",
@@ -315,7 +343,12 @@
     "darkMode": "Tumma tila",
     "openMenu": "Avaa valikko",
     "trade": "Kauppa",
-    "account": "Tili"
+    "account": "Tili",
+    "status": {
+      "source": "Live · Finnhub-kurssit, Alpha Vantage -kynttilät",
+      "paper": "Harjoituskauppa · virtuaaliraha",
+      "keys": "Ctrl+K komentopaletti"
+    }
   },
   "palette": {
     "title": "Komentopaletti",

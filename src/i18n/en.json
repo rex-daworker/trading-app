@@ -207,14 +207,30 @@
       "pl": "P/L",
       "sell": "Sell"
     },
-    "noMatch": "No holdings match \"{{search}}\""
+    "noMatch": "No holdings match \"{{search}}\"",
+    "emptyTitle": "No positions"
   },
   "alerts": {
     "title": "Alerts",
     "subtitle": "Manage your price alerts",
     "empty": "No alerts set yet. Expand a stock on the Dashboard to add one.",
     "triggered": "triggered",
-    "remove": "Remove"
+    "remove": "Remove",
+    "emptyTitle": "No price alerts",
+    "newAlert": "New alert",
+    "emptyBody": "Set a target on any symbol and TradeFlow tells you when it is reached. Press Ctrl+K and type “alert aapl”.",
+    "emptyCta": "Open command palette",
+    "conditionAbove": "Rises above",
+    "conditionBelow": "Falls below",
+    "groups": {
+      "waitingTitle": "Armed",
+      "triggeredTitle": "Triggered"
+    },
+    "columns": {
+      "symbol": "Symbol",
+      "condition": "Condition",
+      "target": "Target"
+    }
   },
   "history": {
     "title": "History",
@@ -227,10 +243,21 @@
       "type": "Type",
       "shares": "Shares",
       "price": "Price",
-      "total": "Total"
+      "total": "Total",
+      "time": "Time"
     },
     "buy": "Buy",
-    "sell": "Sell"
+    "sell": "Sell",
+    "emptyTitle": "No trades yet",
+    "emptyBody": "Buy something from the dashboard, or press Ctrl+K and type a command such as “buy nvda 10”. Every trade shows up here.",
+    "emptyCta": "Open command palette",
+    "tradeCount": "{{count}} trades",
+    "stats": {
+      "trades": "Trades",
+      "symbols": "Symbols",
+      "invested": "Bought",
+      "realised": "Sold"
+    }
   },
   "news": {
     "title": "News",
@@ -244,7 +271,8 @@
       "justNow": "just now",
       "hoursAgo": "{{hours}}h ago",
       "daysAgo": "{{days}}d ago"
-    }
+    },
+    "emptyTitle": "Watchlist empty"
   },
   "settings": {
     "title": "Settings",
@@ -315,7 +343,12 @@
     "darkMode": "Dark mode",
     "openMenu": "Open menu",
     "trade": "Trade",
-    "account": "Account"
+    "account": "Account",
+    "status": {
+      "source": "Live · Finnhub quotes, Alpha Vantage candles",
+      "paper": "Paper trading · virtual money",
+      "keys": "Ctrl+K command palette"
+    }
   },
   "palette": {
     "title": "Command palette",

@@ -103,3 +103,46 @@ html {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Terminal tokens.
+
+   TradeFlow has one look, in two themes. Every terminal surface reads these
+   variables rather than hard-coding a colour, so the light theme is a real
+   alternative rather than an inverted afterthought. Each text token clears
+   4.5:1 against its own background.
+   --------------------------------------------------------------------------- */
+.terminal {
+  --tm-bg: #0a0a09;
+  --tm-surface: #14130f;
+  --tm-raised: #1b1a15;
+  --tm-border: #2a2923;
+  --tm-text: #e8e6dc;
+  --tm-dim: #9a9786;
+  --tm-accent: #fbbf24;
+  --tm-accent-text: #fcd34d;
+  --tm-accent-soft: rgb(251 191 36 / 0.15);
+  --tm-up: #2dd4bf;
+  --tm-down: #f43f5e;
+  --tm-hover: rgb(255 255 255 / 0.05);
+}
+
+.terminal.is-light {
+  --tm-bg: #faf7ef;
+  --tm-surface: #fffdf7;
+  --tm-raised: #f3eee0;
+  --tm-border: #e0d9c6;
+  --tm-text: #2b2a24;
+  --tm-dim: #6b6757;
+  --tm-accent: #a16207;
+  --tm-accent-text: #854d0e;
+  --tm-accent-soft: rgb(161 98 7 / 0.12);
+  --tm-up: #047857;
+  --tm-down: #be123c;
+  --tm-hover: rgb(0 0 0 / 0.04);
+}
+
+/* Zebra striping makes dense tables scannable without extra borders. */
+.tm-rows > *:nth-child(even) {
+  background: var(--tm-hover);
+}

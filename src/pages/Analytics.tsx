@@ -7,6 +7,13 @@ import { useCountUp } from "../hooks/useCountUp";
 import SellControl from "../components/SellControl";
 import AllocationDonut from "../components/AllocationDonut";
 import { useTranslation } from "react-i18next";
+import {
+  EmptyState,
+  PageHeading,
+  Panel,
+  Stat,
+  StatBand,
+} from "../components/terminal/Panel";
 
 function StatCard({
   label,
@@ -18,14 +25,7 @@ function StatCard({
   format: (n: number) => string;
 }) {
   const animated = useCountUp(value);
-  return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-      <div className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-        {label}
-      </div>
-      <div className="mt-1 text-2xl font-semibold">{format(animated)}</div>
-    </div>
-  );
+  return <Stat label={label}>{format(animated)}</Stat>;
 }
 
 type SortKey = "symbol" | "shares" | "avgCost" | "price" | "value" | "pl";
@@ -58,9 +58,7 @@ function Analytics() {
 
   if (loading) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">
-        {t("analytics.loading")}
-      </p>
+      <p className="text-xs text-[var(--tm-dim)]">{t("analytics.loading")}</p>
     );
   }
 
@@ -131,12 +129,12 @@ function Analytics() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold">{t("analytics.title")}</h2>
-      <p className="mt-1 text-gray-500 dark:text-gray-400">
-        {t("analytics.subtitle")}
-      </p>
+      <PageHeading
+        title={t("analytics.title")}
+        subtitle={t("analytics.subtitle")}
+      />
 
-      <div className="mt-6 flex flex-wrap gap-4">
+      <StatBand>
         <StatCard
           label={t("analytics.stats.cash")}
           value={cash}
@@ -152,68 +150,68 @@ function Analytics() {
           value={portfolioValue}
           format={format}
         />
-      </div>
+      </StatBand>
 
       {holdings.length === 0 ? (
-        <p className="mt-8 text-gray-500 dark:text-gray-400">
-          {t("analytics.empty")}
-        </p>
+        <EmptyState
+          title={t("analytics.emptyTitle")}
+          body={t("analytics.empty")}
+        />
       ) : (
         <>
-          <div className="mt-8 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
-            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-              {t("analytics.allocation")}
-            </h3>
+          <Panel title={t("analytics.allocation")}>
             <AllocationDonut data={allocation} format={format} />
-          </div>
+          </Panel>
 
-          <div className="mt-8 flex items-center gap-2">
+          <div className="mt-4 flex items-center gap-2">
             <div className="relative w-full max-w-xs">
               <Search
                 size={16}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--tm-dim)]"
               />
               <input
                 type="text"
                 placeholder={t("analytics.filterPlaceholder")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-md border border-gray-300 py-1.5 pl-9 pr-3 text-sm dark:border-gray-600 dark:bg-gray-900"
+                className="w-full rounded border border-[var(--tm-border)] bg-[var(--tm-surface)] py-1.5 pl-9 pr-3 text-xs text-[var(--tm-text)]"
               />
             </div>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
+          <div className="mt-4 overflow-x-auto rounded border border-[var(--tm-border)] bg-[var(--tm-surface)]">
+            <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500 dark:border-gray-700 dark:text-gray-400">
+                <tr className="border-b border-[var(--tm-border)] uppercase tracking-wider text-[var(--tm-dim)]">
                   {columns.map((col) => (
-                    <th key={col.key} className="py-2 pr-4">
+                    <th key={col.key} className="px-3 py-1.5 font-normal">
                       <button
                         onClick={() => toggleSort(col.key)}
-                        className="flex items-center gap-1 hover:text-gray-700 dark:hover:text-gray-200"
+                        className="flex items-center gap-1 hover:text-[var(--tm-text)]"
                       >
                         {col.label}
                         <ArrowUpDown
                           size={12}
                           className={
                             sortKey === col.key
-                              ? "text-blue-500"
-                              : "text-gray-300 dark:text-gray-600"
+                              ? "text-[var(--tm-accent)]"
+                              : "opacity-40"
                           }
                         />
                       </button>
                     </th>
                   ))}
-                  <th className="py-2 pr-4">{t("analytics.columns.sell")}</th>
+                  <th className="px-3 py-1.5 font-normal">
+                    {t("analytics.columns.sell")}
+                  </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="tm-rows">
                 {sorted.length === 0 ? (
                   <tr>
                     <td
                       colSpan={7}
-                      className="py-6 text-center text-gray-500 dark:text-gray-400"
+                      className="py-6 text-center text-[var(--tm-dim)]"
                     >
                       {t("analytics.noMatch", { search })}
                     </td>
@@ -224,22 +222,31 @@ function Analytics() {
                     return (
                       <tr
                         key={r.symbol}
-                        className="border-b border-gray-100 dark:border-gray-800"
+                        className="hover:bg-[var(--tm-hover)]"
                       >
-                        <td className="py-2 pr-4 font-medium">{r.symbol}</td>
-                        <td className="py-2 pr-4">{r.shares}</td>
-                        <td className="py-2 pr-4">{format(r.avgCost)}</td>
-                        <td className="py-2 pr-4">
+                        <td className="px-3 py-1.5 text-[var(--tm-accent-text)]">
+                          {r.symbol}
+                        </td>
+                        <td className="px-3 py-1.5 text-right tabular-nums">
+                          {r.shares}
+                        </td>
+                        <td className="px-3 py-1.5 text-right tabular-nums">
+                          {format(r.avgCost)}
+                        </td>
+                        <td className="px-3 py-1.5 text-right tabular-nums">
                           {r.price === undefined ? "—" : format(r.price)}
                         </td>
-                        <td className="py-2 pr-4">{format(r.value)}</td>
+                        <td className="px-3 py-1.5 text-right tabular-nums">
+                          {format(r.value)}
+                        </td>
                         <td
-                          className={`py-2 pr-4 ${up ? "text-green-600" : "text-red-600"}`}
+                          className={`px-3 py-1.5 text-right tabular-nums ${up ? "text-[var(--tm-up)]" : "text-[var(--tm-down)]"}`}
                         >
-                          {format(r.pl)} ({r.plPct >= 0 ? "+" : ""}
+                          {up ? "\u25b2" : "\u25bc"} {format(r.pl)} (
+                          {r.plPct >= 0 ? "+" : ""}
                           {r.plPct.toFixed(2)}%)
                         </td>
-                        <td className="py-2 pr-4">
+                        <td className="px-3 py-1.5">
                           <SellControl
                             symbol={r.symbol}
                             maxShares={r.shares}
