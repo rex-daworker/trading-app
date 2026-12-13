@@ -14,7 +14,8 @@
     "toast": {
       "nameRequired": "Name cannot be empty",
       "updated": "Profile updated",
-      "saveFailed": "Could not save"
+      "saveFailed": "Could not save",
+      "fixErrors": "Please fix the highlighted fields"
     }
   },
   "auth": {
@@ -45,7 +46,9 @@
       "generic": "Something went wrong."
     }
   },
-  "app": { "title": "TradeFlow — Paper Trading" },
+  "app": {
+    "title": "TradeFlow — Paper Trading"
+  },
   "dashboard": {
     "title": "Dashboard",
     "subtitle": "Your watchlist — live prices",
@@ -85,9 +88,12 @@
       "errors": {
         "invalidQty": "Enter a positive quantity",
         "insufficientCash": "Not enough cash",
-        "tradeFailed": "Trade failed"
+        "tradeFailed": "Trade failed",
+        "noPrice": "No price available"
       },
-      "boughtToast": "Bought {{shares}} {{symbol}}"
+      "boughtToast": "Bought {{shares}} {{symbol}}",
+      "buying": "Buying…",
+      "qtyAria": "Shares of {{symbol}} to buy"
     },
     "alertBell": {
       "setAlertAria": "Set price alert",
@@ -96,7 +102,72 @@
       "above": "Above",
       "below": "Below",
       "targetPlaceholder": "e.g. {{price}}",
-      "setAlert": "Set alert"
+      "setAlert": "Set alert",
+      "saving": "Saving…",
+      "targetAria": "Target price for {{symbol}}",
+      "errors": {
+        "aboveTooLow": "An ‘above’ target must be higher than the current price",
+        "belowTooHigh": "A ‘below’ target must be lower than the current price",
+        "duplicate": "You already have that alert",
+        "saveFailed": "Could not save the alert"
+      }
+    },
+    "summary": {
+      "portfolio": "Portfolio",
+      "today": "Today",
+      "allTime": "All time",
+      "cash": "Cash",
+      "live": "Live",
+      "updated": "Updated {{time}}",
+      "sessionChart": "Value this session",
+      "sessionCollecting": "Collecting data. The chart fills in as prices refresh.",
+      "heatmap": "Positions",
+      "heatmapHint": "Size is share of portfolio. Colour is today's move.",
+      "heatmapEmpty": "No positions yet. Buy a stock to see it here.",
+      "goalTitle": "Goal: {{goal}}",
+      "goalAria": "{{pct}}% of the way to your goal",
+      "goalToGo": "{{amount}} to go",
+      "goalReached": "Goal reached.",
+      "recapTitle": "Today in short",
+      "recapNone": "No positions yet. Buy your first stock to start tracking.",
+      "recapUp": "Your portfolio is up {{amount}} today.",
+      "recapDown": "Your portfolio is down {{amount}} today.",
+      "recapFlat": "Your portfolio is flat today.",
+      "recapBest": "Best mover: {{symbol}} {{change}}.",
+      "recapAlerts_one": "{{count}} price alert is watching.",
+      "recapAlerts_other": "{{count}} price alerts are watching.",
+      "sharesHeld": "{{count}} held"
+    },
+    "terminal": {
+      "tickerAria": "Watchlist ticker",
+      "watchlist": "Watchlist",
+      "src": "Quotes: Finnhub",
+      "symbol": "Symbol",
+      "last": "Last",
+      "change": "Change",
+      "qty": "Qty",
+      "weight": "Weight",
+      "chartTitle": "{{symbol}} daily candles",
+      "tabs": {
+        "positions": "Positions",
+        "alerts": "Alerts",
+        "history": "History"
+      }
+    },
+    "command": {
+      "subtitle": "Press Ctrl K anywhere to trade, search or jump to a page.",
+      "recentTrades": "Recent trades"
+    },
+    "sellControl": {
+      "sell": "Sell",
+      "selling": "Selling…",
+      "qtyPlaceholder": "Qty",
+      "qtyAria": "Shares of {{symbol}} to sell",
+      "soldToast": "Sold {{shares}} {{symbol}}",
+      "errors": {
+        "noPrice": "No price available",
+        "tradeFailed": "Trade failed"
+      }
     }
   },
   "analytics": {
@@ -122,7 +193,6 @@
     },
     "noMatch": "No holdings match \"{{search}}\""
   },
-
   "alerts": {
     "title": "Alerts",
     "subtitle": "Manage your price alerts",
@@ -177,7 +247,51 @@
       "label": "Notifications",
       "enabled": "Browser notifications are enabled.",
       "prompt": "Enable browser notifications to get alerted when a price target hits.",
-      "enableButton": "Enable notifications"
+      "enableButton": "Enable notifications",
+      "unsupported": "This browser does not support notifications.",
+      "denied": "Notifications are blocked. Allow them for this site in your browser settings."
+    },
+    "layout": {
+      "label": "Layout",
+      "description": "Choose how TradeFlow looks and feels. Your choice is saved in this browser.",
+      "options": {
+        "glass": {
+          "name": "Glass",
+          "hint": "Sidebar, charts and heatmap"
+        },
+        "terminal": {
+          "name": "Terminal",
+          "hint": "Dense, dark, keyboard-friendly"
+        },
+        "command": {
+          "name": "Command",
+          "hint": "Search and command first"
+        },
+        "compact": {
+          "name": "Compact",
+          "hint": "One column, thumb-friendly"
+        }
+      },
+      "mobileNote": "On phones the Compact layout is always used, so everything stays reachable.",
+      "forcedNote": "Your screen is narrow, so Compact is in use. Your saved choice returns on a wider screen."
+    },
+    "goal": {
+      "label": "Portfolio goal",
+      "note": "The goal ring and bar on your dashboard track progress from 100,000 to this amount (USD)."
+    },
+    "theme": {
+      "label": "Appearance",
+      "note": "This choice is remembered on this device.",
+      "systemNote": "Following your computer, which is currently set to {{resolved}}.",
+      "options": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "Match my computer"
+      }
+    },
+    "language": {
+      "label": "Language",
+      "note": "This choice is remembered on this device."
     }
   },
   "nav": {
@@ -202,5 +316,75 @@
       "confirmLabel": "Log out",
       "cancelLabel": "Cancel"
     }
+  },
+  "shell": {
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "openMenu": "Open menu",
+    "trade": "Trade",
+    "account": "Account"
+  },
+  "palette": {
+    "title": "Command palette",
+    "placeholder": "Search a stock or type a command, e.g. buy NVDA 10",
+    "open": "Open command palette",
+    "shortcut": "Ctrl K",
+    "buy": "Buy",
+    "sell": "Sell",
+    "setAlert": "Set alert for",
+    "goTo": "Go to page",
+    "noResults": "No matches. Try a ticker or a company name.",
+    "tryTitle": "Try one of these",
+    "paperNote": "All trades are paper trades with virtual money.",
+    "hint": {
+      "navigate": "↑↓ move",
+      "select": "Enter select",
+      "confirmNote": "Nothing is traded until you confirm"
+    },
+    "ticket": {
+      "title": "Order ticket",
+      "paper": "Paper trade",
+      "quantity": "Quantity",
+      "estimate": "Estimated cost",
+      "cashAfter": "Cash after",
+      "held": "Shares held",
+      "back": "Back",
+      "confirmBuy": "Confirm paper buy",
+      "confirmSell": "Confirm paper sell",
+      "boughtToast": "Bought {{shares}} {{symbol}} (paper)",
+      "soldToast": "Sold {{shares}} {{symbol}} (paper)",
+      "errors": {
+        "invalidQty": "Enter a whole number of shares above zero.",
+        "noPrice": "No live price for this stock right now.",
+        "insufficientCash": "Not enough cash for this order.",
+        "notEnoughShares": "You don't hold that many shares.",
+        "tradeFailed": "The trade failed. Please try again."
+      }
+    }
+  },
+  "validation": {
+    "qtyRequired": "Enter a quantity",
+    "qtyNotANumber": "Quantity must be a number",
+    "qtyWholeShares": "Whole shares only",
+    "qtyPositive": "Quantity must be at least 1",
+    "qtyTooMany": "That is more than you can trade",
+    "priceRequired": "Enter a price",
+    "priceNotANumber": "Price must be a number",
+    "pricePositive": "Price must be above 0",
+    "priceDecimals": "Use at most 2 decimal places",
+    "goalRequired": "Enter a goal",
+    "goalNotANumber": "Goal must be a number",
+    "goalPositive": "Goal must be above 0",
+    "goalTooLarge": "That goal is unrealistically large",
+    "dobFormat": "Enter a valid date",
+    "dobFuture": "Date of birth cannot be in the future",
+    "dobTooOld": "Enter a year after 1900",
+    "nameRequired": "Name cannot be empty",
+    "nameTooLong": "Name is too long",
+    "addressTooLong": "Address is too long",
+    "emailRequired": "Enter your email",
+    "emailFormat": "That does not look like an email address",
+    "passwordRequired": "Enter your password",
+    "passwordTooShort": "Password must be at least 6 characters"
   }
 }

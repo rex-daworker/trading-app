@@ -3,6 +3,7 @@ import { usePortfolio } from "../context/PortfolioContext";
 import { useCurrency } from "../context/CurrencyContext";
 import { useToast } from "../context/ToastContext";
 import { useTranslation } from "react-i18next";
+import { validateQuantity } from "../lib/validation";
 
 interface BuyControlProps {
   symbol: string;
@@ -17,16 +18,24 @@ function BuyControl({ symbol, price }: BuyControlProps) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const { t } = useTranslation();
-  const shares = Number(qty);
-  const cost = shares * price;
+
+  // Only used for the live "≈ cost" hint; the real check happens on submit.
+  const parsed = validateQuantity(qty);
+  const cost = parsed.ok ? parsed.value * price : 0;
 
   const handleBuy = async () => {
     setError("");
-    if (!Number.isFinite(shares) || shares <= 0) {
-      setError(t("dashboard.buyControl.errors.invalidQty"));
+    const result = validateQuantity(qty);
+    if (!result.ok) {
+      setError(t(result.error));
       return;
     }
-    if (cost > cash) {
+    const shares = result.value;
+    if (!Number.isFinite(price) || price <= 0) {
+      setError(t("dashboard.buyControl.errors.noPrice"));
+      return;
+    }
+    if (shares * price > cash) {
       setError(t("dashboard.buyControl.errors.insufficientCash"));
       return;
     }
@@ -53,25 +62,43 @@ function BuyControl({ symbol, price }: BuyControlProps) {
     >
       <input
         type="number"
-        min="0"
+        min="1"
+        step="1"
+        inputMode="numeric"
         value={qty}
-        onChange={(e) => setQty(e.target.value)}
+        onChange={(e) => {
+          setQty(e.target.value);
+          if (error) setError("");
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !busy) void handleBuy();
+        }}
         placeholder={t("dashboard.buyControl.qtyPlaceholder")}
-        className="w-16 rounded border border-gray-300 px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-900"
+        aria-label={t("dashboard.buyControl.qtyAria", { symbol })}
+        aria-invalid={error ? true : undefined}
+        className={`w-16 rounded border px-2 py-1 text-sm dark:bg-gray-900 ${
+          error
+            ? "border-red-500 dark:border-red-500"
+            : "border-gray-300 dark:border-gray-600"
+        }`}
       />
       <button
         onClick={handleBuy}
         disabled={busy}
         className="rounded bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
       >
-        {t("dashboard.buyControl.buy")}
+        {busy ? t("dashboard.buyControl.buying") : t("dashboard.buyControl.buy")}
       </button>
-      {shares > 0 && !error && (
+      {parsed.ok && !error && (
         <span className="text-xs text-gray-500 dark:text-gray-400">
           ≈ {format(cost)}
         </span>
       )}
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && (
+        <span role="alert" className="text-xs text-red-600">
+          {error}
+        </span>
+      )}
     </div>
   );
 }
