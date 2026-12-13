@@ -14,10 +14,10 @@ import {
 const BASE_INPUT = "mt-1 w-full rounded-md border px-3 py-2 text-sm";
 
 function inputClasses(hasError: boolean) {
-  return `${BASE_INPUT} dark:bg-gray-900 ${
+  return `${BASE_INPUT}  ${
     hasError
-      ? "border-red-500 dark:border-red-500"
-      : "border-gray-300 dark:border-gray-600"
+      ? "border-[var(--tm-down)]"
+      : "border-[var(--tm-border)]"
   }`;
 }
 
@@ -25,7 +25,7 @@ function inputClasses(hasError: boolean) {
 function FieldError({ id, message }: { id: string; message: string }) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" className="mt-1 text-sm text-red-600">
+    <p id={id} role="alert" className="mt-1 text-sm text-[var(--tm-down)]">
       {message}
     </p>
   );
@@ -61,7 +61,7 @@ function Account() {
 
   if (loading) {
     return (
-      <p className="text-gray-500 dark:text-gray-400">{t("account.loading")}</p>
+      <p className="text-[var(--tm-dim)]">{t("account.loading")}</p>
     );
   }
 
@@ -102,15 +102,15 @@ function Account() {
   return (
     <div className="max-w-lg">
       <h2 className="text-2xl font-bold">{t("account.title")}</h2>
-      <p className="mt-1 text-gray-500 dark:text-gray-400">
+      <p className="mt-1 text-[var(--tm-dim)]">
         {t("account.subtitle")}
       </p>
-      <div className="mt-6 space-y-4 rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+      <div className="mt-6 space-y-4 rounded-lg border border-gray-200 bg-white p-6  ">
         <div className="flex items-center gap-3">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-100 text-2xl dark:bg-blue-900">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-100 text-2xl ">
             {face}
           </div>
-          <div className="text-sm text-gray-500 dark:text-gray-400">
+          <div className="text-sm text-[var(--tm-dim)]">
             {user?.email}
           </div>
         </div>
@@ -132,7 +132,7 @@ function Account() {
             aria-invalid={errors.fullName ? true : undefined}
             aria-describedby={errors.fullName ? "account-name-error" : undefined}
             className={inputClasses(Boolean(errors.fullName))}
-          />
+    />
           <FieldError id="account-name-error" message={errors.fullName} />
         </div>
 
@@ -154,7 +154,7 @@ function Account() {
             aria-invalid={errors.dob ? true : undefined}
             aria-describedby={errors.dob ? "account-dob-error" : undefined}
             className={inputClasses(Boolean(errors.dob))}
-          />
+    />
           <FieldError id="account-dob-error" message={errors.dob} />
         </div>
 
@@ -180,7 +180,7 @@ function Account() {
               errors.address ? "account-address-error" : undefined
             }
             className={inputClasses(Boolean(errors.address))}
-          />
+    />
           <FieldError id="account-address-error" message={errors.address} />
         </div>
 
@@ -200,9 +200,9 @@ function Account() {
                 aria-checked={avatar === opt}
                 onClick={() => setAvatar(opt)}
                 className={`rounded-md border px-4 py-2 text-sm ${
-                  avatar === opt
-                    ? "border-blue-500 bg-blue-50 dark:bg-blue-950"
-                    : "border-gray-300 dark:border-gray-600"
+      avatar === opt
+                    ? "border-[var(--tm-accent)] bg-[var(--tm-accent-soft)]"
+                    : "border-[var(--tm-border)]"
                 }`}
               >
                 {opt === "woman"
@@ -216,7 +216,7 @@ function Account() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+          className="rounded-md bg-[var(--tm-accent)] px-4 py-2 text-sm text-[var(--tm-bg)] hover:opacity-90 disabled:opacity-50"
         >
           {saving ? t("account.saving") : t("account.save")}{" "}
         </button>

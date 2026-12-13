@@ -3,6 +3,11 @@ import { useCompanyNews } from "../hooks/useCompanyNews";
 import { useWatchlist } from "../context/WatchlistContext";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
+import {
+  EmptyState,
+  PageHeading,
+  Panel,
+} from "../components/terminal/Panel";
 
 interface Mover {
   symbol: string;
@@ -34,76 +39,77 @@ function News() {
   const { t } = useTranslation();
   return (
     <div>
-      <h2 className="text-2xl font-bold">{t("news.title")}</h2>
-      <p className="mt-1 text-gray-500 dark:text-gray-400">
-        {t("news.subtitle")}
-      </p>
+      <PageHeading title={t("news.title")} subtitle={t("news.subtitle")} />
 
       {symbols.length === 0 && (
-        <p className="mt-8 text-gray-500 dark:text-gray-400">
-          {t("news.emptyWatchlist")}
-        </p>
+        <EmptyState
+          title={t("news.emptyTitle")}
+          body={t("news.emptyWatchlist")}
+        />
       )}
 
       {symbols.length > 0 && movers.length === 0 && (
-        <p className="mt-8 text-gray-500 dark:text-gray-400">
+        <p className="text-xs text-[var(--tm-dim)]">
           {t("news.findingMovers")}
         </p>
       )}
 
-      <div className="mt-6 space-y-8">
+      <div className="grid gap-4 lg:grid-cols-3">
         {movers.map((m, i) => {
           const result = newsResults[i];
           const articles = (result?.data ?? []).slice(0, 5);
           const up = m.dp >= 0;
           return (
-            <section key={m.symbol}>
-              <div className="flex items-center gap-2">
-                <h3 className="text-lg font-semibold">{m.symbol}</h3>
+            <Panel
+              key={m.symbol}
+              title={m.symbol}
+              meta={
                 <span
-                  className={`text-sm ${up ? "text-green-600" : "text-red-600"}`}
+                  className={
+                    up ? "text-[var(--tm-up)]" : "text-[var(--tm-down)]"
+                  }
                 >
-                  {up ? "+" : ""}
+                  {up ? "\u25b2" : "\u25bc"} {up ? "+" : ""}
                   {m.dp.toFixed(2)}%
                 </span>
-              </div>
-
+              }
+            >
               {result?.isPending && (
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="text-xs text-[var(--tm-dim)]">
                   {t("news.loadingNews")}
                 </p>
               )}
               {result?.isError && (
-                <p className="mt-2 text-sm text-red-600">
+                <p className="text-xs text-[var(--tm-down)]">
                   {t("news.loadError", { symbol: m.symbol })}
                 </p>
               )}
               {result && !result.isPending && articles.length === 0 && (
-                <p className="mt-2 text-sm text-gray-400">
+                <p className="text-xs text-[var(--tm-dim)]">
                   {t("news.noRecentNews")}
                 </p>
               )}
 
-              <ul className="mt-2 space-y-2">
+              <ul className="space-y-1.5">
                 {articles.map((a) => (
                   <li key={a.id}>
                     <a
                       href={a.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block rounded-md border border-gray-200 p-3 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+                      className="block rounded border border-[var(--tm-border)] p-2 hover:bg-[var(--tm-hover)]"
                     >
-                      <span className="font-medium text-gray-900 dark:text-gray-100">
+                      <span className="text-xs leading-snug text-[var(--tm-text)]">
                         {a.headline}
                       </span>
-                      <div className="mt-1 text-xs text-gray-400">
-                        {a.source} · {timeAgo(a.datetime, t)}
+                      <div className="mt-1 text-[11px] text-[var(--tm-dim)]">
+                        {a.source} \u00b7 {timeAgo(a.datetime, t)}
                       </div>
                     </a>
                   </li>
                 ))}
               </ul>
-            </section>
+            </Panel>
           );
         })}
       </div>

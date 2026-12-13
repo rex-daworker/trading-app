@@ -77,7 +77,8 @@
       "daily": "Daily",
       "liveCaption": "Live — a new point every 15s",
       "loadingCandles": "Loading daily candles…",
-      "candleError": "Couldn't load candle data"
+      "candleError": "Couldn't load candle data",
+      "remove": "Remove {{symbol}} from the watchlist"
     },
     "stockCard": {
       "removeAria": "Remove {{symbol}}"
@@ -136,7 +137,13 @@
       "recapBest": "Best mover: {{symbol}} {{change}}.",
       "recapAlerts_one": "{{count}} price alert is watching.",
       "recapAlerts_other": "{{count}} price alerts are watching.",
-      "sharesHeld": "{{count}} held"
+      "sharesHeld": "{{count}} held",
+      "vsBenchmark": "vs S&P 500",
+      "points": "{{points}} pts",
+      "watchlist": "Watchlist",
+      "watchlistEmpty": "Your watchlist is empty. Search above to add a symbol.",
+      "recapWeekUp": "Up {{amount}} this week.",
+      "recapWeekDown": "Down {{amount}} this week."
     },
     "terminal": {
       "tickerAria": "Watchlist ticker",
@@ -168,6 +175,15 @@
         "noPrice": "No price available",
         "tradeFailed": "Trade failed"
       }
+    },
+    "chart": {
+      "title": "Portfolio value",
+      "yours": "Your portfolio",
+      "benchmark": "S&P 500 (SPY)",
+      "rangeLabel": "Time range",
+      "overRange": "over {{range}}",
+      "loading": "Rebuilding history from your trades…",
+      "missingSymbols": "No price history for {{symbols}}, so those holdings are left out of the line."
     }
   },
   "analytics": {
@@ -191,14 +207,30 @@
       "pl": "P/L",
       "sell": "Sell"
     },
-    "noMatch": "No holdings match \"{{search}}\""
+    "noMatch": "No holdings match \"{{search}}\"",
+    "emptyTitle": "No positions"
   },
   "alerts": {
     "title": "Alerts",
     "subtitle": "Manage your price alerts",
     "empty": "No alerts set yet. Expand a stock on the Dashboard to add one.",
     "triggered": "triggered",
-    "remove": "Remove"
+    "remove": "Remove",
+    "emptyTitle": "No price alerts",
+    "newAlert": "New alert",
+    "emptyBody": "Set a target on any symbol and TradeFlow tells you when it is reached. Press Ctrl+K and type “alert aapl”.",
+    "emptyCta": "Open command palette",
+    "conditionAbove": "Rises above",
+    "conditionBelow": "Falls below",
+    "groups": {
+      "waitingTitle": "Armed",
+      "triggeredTitle": "Triggered"
+    },
+    "columns": {
+      "symbol": "Symbol",
+      "condition": "Condition",
+      "target": "Target"
+    }
   },
   "history": {
     "title": "History",
@@ -211,10 +243,21 @@
       "type": "Type",
       "shares": "Shares",
       "price": "Price",
-      "total": "Total"
+      "total": "Total",
+      "time": "Time"
     },
     "buy": "Buy",
-    "sell": "Sell"
+    "sell": "Sell",
+    "emptyTitle": "No trades yet",
+    "emptyBody": "Buy something from the dashboard, or press Ctrl+K and type a command such as “buy nvda 10”. Every trade shows up here.",
+    "emptyCta": "Open command palette",
+    "tradeCount": "{{count}} trades",
+    "stats": {
+      "trades": "Trades",
+      "symbols": "Symbols",
+      "invested": "Bought",
+      "realised": "Sold"
+    }
   },
   "news": {
     "title": "News",
@@ -228,7 +271,8 @@
       "justNow": "just now",
       "hoursAgo": "{{hours}}h ago",
       "daysAgo": "{{days}}d ago"
-    }
+    },
+    "emptyTitle": "Watchlist empty"
   },
   "settings": {
     "title": "Settings",
@@ -250,30 +294,6 @@
       "enableButton": "Enable notifications",
       "unsupported": "This browser does not support notifications.",
       "denied": "Notifications are blocked. Allow them for this site in your browser settings."
-    },
-    "layout": {
-      "label": "Layout",
-      "description": "Choose how TradeFlow looks and feels. Your choice is saved in this browser.",
-      "options": {
-        "glass": {
-          "name": "Glass",
-          "hint": "Sidebar, charts and heatmap"
-        },
-        "terminal": {
-          "name": "Terminal",
-          "hint": "Dense, dark, keyboard-friendly"
-        },
-        "command": {
-          "name": "Command",
-          "hint": "Search and command first"
-        },
-        "compact": {
-          "name": "Compact",
-          "hint": "One column, thumb-friendly"
-        }
-      },
-      "mobileNote": "On phones the Compact layout is always used, so everything stays reachable.",
-      "forcedNote": "Your screen is narrow, so Compact is in use. Your saved choice returns on a wider screen."
     },
     "goal": {
       "label": "Portfolio goal",
@@ -300,7 +320,8 @@
     "alerts": "Alerts",
     "history": "History",
     "news": "News",
-    "settings": "Settings"
+    "settings": "Settings",
+    "alertsArmed": "{{count}} alerts waiting"
   },
   "greeting": {
     "morning": "Good morning",
@@ -322,7 +343,12 @@
     "darkMode": "Dark mode",
     "openMenu": "Open menu",
     "trade": "Trade",
-    "account": "Account"
+    "account": "Account",
+    "status": {
+      "source": "Live · Finnhub quotes, Alpha Vantage candles",
+      "paper": "Paper trading · virtual money",
+      "keys": "Ctrl+K command palette"
+    }
   },
   "palette": {
     "title": "Command palette",

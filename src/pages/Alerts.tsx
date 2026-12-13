@@ -1,46 +1,114 @@
+import { Command } from "lucide-react";
 import { useAlerts } from "../context/AlertsContext";
+import { useCurrency } from "../context/CurrencyContext";
+import { usePalette } from "../context/PaletteContext";
 import { useTranslation } from "react-i18next";
+import {
+  EmptyState,
+  PageHeading,
+  Panel,
+  Table,
+  Td,
+  TerminalButton,
+} from "../components/terminal/Panel";
 
 function Alerts() {
   const { alerts, removeAlert } = useAlerts();
+  const { format } = useCurrency();
+  const { openPalette } = usePalette();
   const { t } = useTranslation();
+
+  // Triggered alerts have already fired, so the ones still armed come first.
+  const waiting = alerts.filter((a) => !a.triggered);
+  const triggered = alerts.filter((a) => a.triggered);
+
+  const groups = (
+    [
+      { key: "waiting", list: waiting },
+      { key: "triggered", list: triggered },
+    ] as const
+  ).filter((g) => g.list.length > 0);
+
   return (
     <div>
-      <h2 className="text-2xl font-bold">{t("alerts.title")}</h2>
-      <p className="mt-1 text-gray-500 dark:text-gray-400">
-        {t("alerts.subtitle")}
-      </p>
+      <PageHeading title={t("alerts.title")} subtitle={t("alerts.subtitle")}>
+        <TerminalButton onClick={() => openPalette("alert ")}>
+          <Command size={13} />
+          {t("alerts.newAlert")}
+        </TerminalButton>
+      </PageHeading>
 
-      <div className="mt-6 max-w-lg">
-        {alerts.length === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            {t("alerts.empty")}
-          </p>
-        ) : (
-          <ul className="divide-y divide-gray-200 overflow-hidden rounded-lg border border-gray-200 dark:divide-gray-700 dark:border-gray-700">
-            {alerts.map((a) => (
-              <li
-                key={a.id}
-                className="flex items-center justify-between bg-white px-4 py-3 text-sm dark:bg-gray-800"
+      {alerts.length === 0 ? (
+        <EmptyState
+          title={t("alerts.emptyTitle")}
+          body={t("alerts.emptyBody")}
+          action={
+            <TerminalButton onClick={() => openPalette("alert ")}>
+              <Command size={13} />
+              {t("alerts.emptyCta")}
+            </TerminalButton>
+          }
+        />
+      ) : (
+        <div className="max-w-3xl space-y-4">
+          {groups.map((group) => (
+            <Panel
+              key={group.key}
+              title={
+                group.key === "waiting"
+                  ? t("alerts.groups.waitingTitle")
+                  : t("alerts.groups.triggeredTitle")
+              }
+              meta={group.list.length}
+              flush
+            >
+              <Table
+                columns={[
+                  t("alerts.columns.symbol"),
+                  t("alerts.columns.condition"),
+                  t("alerts.columns.target"),
+                  "",
+                ]}
+                numeric={[2]}
               >
-                <span>
-                  <span className="font-medium">{a.symbol}</span>{" "}
-                  <span className="text-gray-500 dark:text-gray-400">
-                    {a.direction} {a.targetPrice}{" "}
-                    {a.triggered && `· ${t("alerts.triggered")}`}{" "}
-                  </span>
-                </span>
-                <button
-                  onClick={() => removeAlert(a.id)}
-                  className="text-xs text-red-500 hover:underline"
-                >
-                  {t("alerts.remove")}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                {group.list.map((a) => {
+                  const above = a.direction === "above";
+                  return (
+                    <tr key={a.id} className="hover:bg-[var(--tm-hover)]">
+                      <Td className="text-[var(--tm-accent-text)]">
+                        {a.symbol}
+                      </Td>
+                      <Td>
+                        <span
+                          className={
+                            above
+                              ? "text-[var(--tm-up)]"
+                              : "text-[var(--tm-down)]"
+                          }
+                        >
+                          {above ? "▲" : "▼"}{" "}
+                          {above
+                            ? t("alerts.conditionAbove")
+                            : t("alerts.conditionBelow")}
+                        </span>
+                      </Td>
+                      <Td numeric>{format(a.targetPrice)}</Td>
+                      <Td className="text-right">
+                        <button
+                          onClick={() => removeAlert(a.id)}
+                          className="rounded px-2 py-1 uppercase tracking-wider text-[var(--tm-down)] hover:bg-[var(--tm-hover)]"
+                        >
+                          {t("alerts.remove")}
+                        </button>
+                      </Td>
+                    </tr>
+                  );
+                })}
+              </Table>
+            </Panel>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
