@@ -28,6 +28,10 @@ A user tracks a live stock watchlist, "buys" and "sells" with a simulated cash b
 | --------------------------------------- | --------------------------------------- |
 | ![Dashboard](screenshots/dashboard.png) | ![Analytics](screenshots/analytics.png) |
 
+**Live deployment (Vercel, Dec 2026)** — real-time quotes, EN/FI/SV language switcher, dark/light toggle, and Alerts / History / News navigation:
+
+![TradeFlow live on Vercel](screenshots/dashboard-live.png)
+
 ## Features
 
 - **Live watchlist** — real-time quotes from Finnhub, with subtle price-flash animations on every update.
