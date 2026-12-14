@@ -1,10 +1,15 @@
 import { useMemo } from "react";
-import { Command } from "lucide-react";
+import { Command, Download } from "lucide-react";
 import { useTrades } from "../hooks/useTrades";
 import { useCurrency } from "../context/CurrencyContext";
 import { usePalette } from "../context/PaletteContext";
 import { useTranslation } from "react-i18next";
-import { groupTradesByDay, summarizeTrades } from "../lib/history";
+import {
+  groupTradesByDay,
+  summarizeTrades,
+  tradeCsvRows,
+} from "../lib/history";
+import { csvFilename, downloadCsv, toCsv } from "../lib/csv";
 import {
   EmptyState,
   PageHeading,
@@ -37,6 +42,14 @@ function History() {
 
   const summary = useMemo(() => summarizeTrades(trades), [trades]);
   const days = useMemo(() => groupTradesByDay(trades), [trades]);
+
+  const exportCsv = () => {
+    const header = [
+      t("cols.date"), t("cols.time"), t("cols.symbol"), t("cols.side"),
+      t("cols.shares"), t("cols.price"), t("cols.total"),
+    ];
+    downloadCsv(csvFilename("tradeflow-trades"), toCsv(header, tradeCsvRows(trades)));
+  };
 
   if (loading) {
     return (
@@ -73,7 +86,12 @@ function History() {
       <PageHeading
         title={t("history.title")}
         subtitle={t("history.subtitle")}
-      />
+      >
+        <TerminalButton onClick={exportCsv} aria-label={t("export.csvAria")}>
+          <Download size={13} />
+          {t("export.csv")}
+        </TerminalButton>
+      </PageHeading>
 
       <StatBand>
         <Stat label={t("history.stats.trades")}>{summary.count}</Stat>

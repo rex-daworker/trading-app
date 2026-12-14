@@ -7,6 +7,7 @@
     "dob": "Födelsedatum",
     "address": "Adress",
     "avatar": "Avatar",
+    "avatarUnspecified": "Vill inte uppge",
     "avatarMan": "Man",
     "avatarWoman": "Kvinna",
     "save": "Spara ändringar",
@@ -368,6 +369,9 @@
       "source": "Live · Finnhub-kurser, Alpha Vantage-ljus",
       "paper": "Övningshandel · virtuella pengar",
       "keys": "Ctrl+K kommandopalett"
+    },
+    "tabs": {
+      "label": "Sidor"
     }
   },
   "palette": {
@@ -502,5 +506,30 @@
       "title": "Redo när du är."
     },
     "disclaimer": "Endast övningshandel. Alla pengar är virtuella och ingenting här är finansiell rådgivning. Kurserna är riktiga; på den här sidan används exempelpriser."
+  },
+  "shortcuts": {
+    "title": "Kortkommandon",
+    "close": "Stäng",
+    "palette": "Kommandopalett",
+    "pages": "Gå till en sida",
+    "rows": "Flytta i bevakningslistan",
+    "buy": "Köp vald aktie",
+    "sell": "Sälj vald aktie",
+    "help": "Den här listan",
+    "dismiss": "Stäng det som är öppet",
+    "note": "Tangenterna ignoreras medan du skriver i ett fält."
+  },
+  "export": {
+    "csv": "Exportera CSV",
+    "csvAria": "Ladda ner dessa affärer som en CSV-fil"
+  },
+  "cols": {
+    "date": "Datum",
+    "time": "Tid",
+    "symbol": "Aktie",
+    "side": "Riktning",
+    "shares": "Antal",
+    "price": "Pris",
+    "total": "Totalt"
   }
 }
