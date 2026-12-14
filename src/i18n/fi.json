@@ -369,6 +369,9 @@
       "source": "Live · Finnhub-kurssit, Alpha Vantage -kynttilät",
       "paper": "Harjoituskauppa · virtuaaliraha",
       "keys": "Ctrl+K komentopaletti"
+    },
+    "tabs": {
+      "label": "Sivut"
     }
   },
   "palette": {
@@ -503,5 +506,30 @@
       "title": "Valmiina kun sinä olet."
     },
     "disclaimer": "Vain harjoituskaupankäyntiä. Kaikki raha on virtuaalista eikä mikään tässä ole sijoitusneuvontaa. Kurssit ovat oikeita; tällä sivulla käytetään esimerkkihintoja."
+  },
+  "shortcuts": {
+    "title": "Pikanäppäimet",
+    "close": "Sulje",
+    "palette": "Komentopaletti",
+    "pages": "Siirry sivulle",
+    "rows": "Liiku seurantalistassa",
+    "buy": "Osta valittu osake",
+    "sell": "Myy valittu osake",
+    "help": "Tämä lista",
+    "dismiss": "Sulje avoinna oleva",
+    "note": "Näppäimiä ei käytetä, kun kirjoitat kenttään."
+  },
+  "export": {
+    "csv": "Vie CSV",
+    "csvAria": "Lataa nämä kaupat CSV-tiedostona"
+  },
+  "cols": {
+    "date": "Päivä",
+    "time": "Aika",
+    "symbol": "Osake",
+    "side": "Suunta",
+    "shares": "Osakkeita",
+    "price": "Hinta",
+    "total": "Yhteensä"
   }
 }
