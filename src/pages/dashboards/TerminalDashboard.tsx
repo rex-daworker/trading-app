@@ -26,8 +26,8 @@ function Cell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="border-r border-[#2a2923] px-4 py-3 last:border-r-0">
-      <div className="text-[11px] uppercase tracking-wider text-[#8c8a7a]">
+    <div className="border-r border-[var(--tm-border)] px-4 py-3 last:border-r-0">
+      <div className="text-[11px] uppercase tracking-wider text-[var(--tm-dim)]">
         {label}
       </div>
       <div className="mt-0.5 text-xl font-bold tabular-nums">{children}</div>
@@ -59,7 +59,7 @@ function TerminalDashboard() {
     <div className="space-y-4">
       {rows.length > 0 && (
         <div
-          className="overflow-hidden rounded border border-[#2a2923] bg-[#14130f] py-1.5 text-[#c9c6b4]"
+          className="overflow-hidden rounded border border-[var(--tm-border)] bg-[var(--tm-surface)] py-1.5 text-[var(--tm-text)]"
           aria-label={t("dashboard.terminal.tickerAria")}
         >
           <div className="animate-marquee flex w-max gap-10 whitespace-nowrap">
@@ -68,7 +68,7 @@ function TerminalDashboard() {
                 {rows.map(({ entry, quote }) => (
                   <span key={entry.symbol}>
                     {entry.symbol}{" "}
-                    <b className="text-[#e8e6dc]">
+                    <b className="text-[var(--tm-text)]">
                       {quote && quote.c > 0 ? format(quote.c) : "—"}
                     </b>{" "}
                     {quote && quote.c > 0 && <Change dp={quote.dp} />}
@@ -80,13 +80,13 @@ function TerminalDashboard() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 rounded border border-[#2a2923] md:grid-cols-4">
+      <div className="grid grid-cols-2 rounded border border-[var(--tm-border)] md:grid-cols-4">
         <Cell label={t("dashboard.summary.portfolio")}>
           {format(summary.totalValue)}
         </Cell>
         <Cell label={t("dashboard.summary.today")}>
           <Change dp={summary.dayPnlPct} className="text-xl font-bold" />
-          <div className="text-xs font-normal text-[#9a9786]">
+          <div className="text-xs font-normal text-[var(--tm-dim)]">
             {format(summary.dayPnl)}
           </div>
         </Cell>
@@ -99,11 +99,11 @@ function TerminalDashboard() {
       <div className="grid gap-4 xl:grid-cols-3">
         <section className="space-y-3 xl:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xs uppercase tracking-widest text-amber-400">
+            <h2 className="text-xs uppercase tracking-widest text-[var(--tm-accent-text)]">
               {t("dashboard.terminal.watchlist")}
             </h2>
-            <span className="text-xs text-[#8c8a7a]">
-              <span className="text-emerald-400">● {t("dashboard.terminal.src")}</span>
+            <span className="text-xs text-[var(--tm-dim)]">
+              <span className="text-[var(--tm-up)]">● {t("dashboard.terminal.src")}</span>
               {updatedAt > 0 &&
                 ` · ${new Date(updatedAt).toLocaleTimeString()}`}
             </span>
@@ -112,9 +112,9 @@ function TerminalDashboard() {
             onAdd={addStock}
             existingSymbols={watchlist.map((e) => e.symbol)}
           />
-          <div className="overflow-x-auto rounded border border-[#2a2923]">
+          <div className="overflow-x-auto rounded border border-[var(--tm-border)]">
             <table className="w-full min-w-[640px] text-left">
-              <thead className="border-b border-[#2a2923] text-[11px] uppercase text-[#8c8a7a]">
+              <thead className="border-b border-[var(--tm-border)] text-[11px] uppercase text-[var(--tm-dim)]">
                 <tr>
                   <th className="px-3 py-2">{t("dashboard.terminal.symbol")}</th>
                   <th className="px-3 py-2 text-right">{t("dashboard.terminal.last")}</th>
@@ -132,11 +132,11 @@ function TerminalDashboard() {
                     <tr
                       key={entry.symbol}
                       onClick={() => setPicked(entry.symbol)}
-                      className={`cursor-pointer border-b border-[#1d1c17] ${
-                        isSel ? "bg-amber-400/10" : "hover:bg-white/5"
+                      className={`cursor-pointer border-b border-[var(--tm-border)] ${
+                        isSel ? "bg-[var(--tm-accent-soft)]" : "hover:bg-[var(--tm-hover)]"
                       }`}
                     >
-                      <td className="px-3 py-2 font-bold text-amber-400">
+                      <td className="px-3 py-2 font-bold text-[var(--tm-accent-text)]">
                         {entry.symbol}
                       </td>
                       <td className="px-3 py-2 text-right tabular-nums">
@@ -147,9 +147,9 @@ function TerminalDashboard() {
                       </td>
                       <td className="px-3 py-2 text-right tabular-nums">{shares}</td>
                       <td className="px-3 py-2 text-right">
-                        <span className="inline-block h-3 w-28 bg-[#1d1c17] align-middle">
+                        <span className="inline-block h-3 w-28 bg-[var(--tm-raised)] align-middle">
                           <span
-                            className="block h-3 bg-amber-400"
+                            className="block h-3 bg-[var(--tm-accent)]"
                             style={{ width: `${Math.round(w * 100)}%` }}
                           />
                         </span>
@@ -160,7 +160,7 @@ function TerminalDashboard() {
                             e.stopPropagation();
                             openPalette(`buy ${entry.symbol} `);
                           }}
-                          className="mr-1 rounded border border-emerald-500/60 px-2 py-0.5 text-emerald-300 hover:bg-emerald-500/10"
+                          className="mr-1 rounded border border-[var(--tm-up)] px-2 py-0.5 text-[var(--tm-up)] hover:bg-[var(--tm-up)]/10"
                           aria-label={`${t("palette.buy")} ${entry.symbol}`}
                         >
                           B
@@ -171,7 +171,7 @@ function TerminalDashboard() {
                               e.stopPropagation();
                               openPalette(`sell ${entry.symbol} `);
                             }}
-                            className="rounded border border-rose-400/60 px-2 py-0.5 text-rose-300 hover:bg-rose-500/10"
+                            className="rounded border border-[var(--tm-down)] px-2 py-0.5 text-[var(--tm-down)] hover:bg-[var(--tm-down)]/10"
                             aria-label={`${t("palette.sell")} ${entry.symbol}`}
                           >
                             S
@@ -185,16 +185,16 @@ function TerminalDashboard() {
             </table>
           </div>
 
-          <h2 className="pt-2 text-xs uppercase tracking-widest text-amber-400">
+          <h2 className="pt-2 text-xs uppercase tracking-widest text-[var(--tm-accent-text)]">
             {t("dashboard.terminal.chartTitle", { symbol: selected })}
           </h2>
-          <div className="rounded border border-[#2a2923] p-3">
+          <div className="rounded border border-[var(--tm-border)] p-3">
             {candles.isPending ? (
-              <div className="flex h-64 items-center justify-center text-xs text-[#8c8a7a]">
+              <div className="flex h-64 items-center justify-center text-xs text-[var(--tm-dim)]">
                 {t("dashboard.watchlistItem.loadingCandles")}
               </div>
             ) : candles.isError ? (
-              <div className="flex h-64 items-center justify-center text-center text-xs text-rose-300">
+              <div className="flex h-64 items-center justify-center text-center text-xs text-[var(--tm-down)]">
                 {candles.error instanceof Error
                   ? candles.error.message
                   : t("dashboard.watchlistItem.candleError")}
@@ -207,11 +207,11 @@ function TerminalDashboard() {
 
         <aside className="space-y-4">
           <div>
-            <h2 className="mb-2 text-xs uppercase tracking-widest text-amber-400">
+            <h2 className="mb-2 text-xs uppercase tracking-widest text-[var(--tm-accent-text)]">
               {t("dashboard.summary.heatmap")}
             </h2>
             {summary.rows.length === 0 ? (
-              <p className="rounded border border-[#2a2923] p-4 text-xs text-[#9a9786]">
+              <p className="rounded border border-[var(--tm-border)] p-4 text-xs text-[var(--tm-dim)]">
                 {t("dashboard.summary.heatmapEmpty")}
               </p>
             ) : (
@@ -226,16 +226,16 @@ function TerminalDashboard() {
             )}
           </div>
           <div>
-            <h2 className="mb-2 text-xs uppercase tracking-widest text-amber-400">
+            <h2 className="mb-2 text-xs uppercase tracking-widest text-[var(--tm-accent-text)]">
               {t("dashboard.summary.goalTitle", { goal: format(goal) })}
             </h2>
-            <div className="h-2.5 bg-[#1d1c17]">
+            <div className="h-2.5 bg-[var(--tm-raised)]">
               <div
-                className="h-2.5 bg-amber-400"
+                className="h-2.5 bg-[var(--tm-accent)]"
                 style={{ width: `${Math.round(progress * 100)}%` }}
               />
             </div>
-            <div className="mt-1 text-xs text-[#9a9786]">
+            <div className="mt-1 text-xs text-[var(--tm-dim)]">
               {t("dashboard.summary.goalAria", {
                 pct: Math.round(progress * 100),
               })}
@@ -244,8 +244,8 @@ function TerminalDashboard() {
         </aside>
       </div>
 
-      <section className="rounded border border-[#2a2923]">
-        <div role="tablist" className="flex border-b border-[#2a2923] bg-[#14130f]">
+      <section className="rounded border border-[var(--tm-border)]">
+        <div role="tablist" className="flex border-b border-[var(--tm-border)] bg-[var(--tm-surface)]">
           {(["positions", "alerts", "history"] as const).map((k) => (
             <button
               key={k}
@@ -254,8 +254,8 @@ function TerminalDashboard() {
               onClick={() => setTab(k)}
               className={`px-4 py-2 text-xs uppercase tracking-wider ${
                 tab === k
-                  ? "border-b-2 border-amber-400 text-amber-300"
-                  : "text-[#8c8a7a] hover:text-[#e8e6dc]"
+                  ? "border-b-2 border-[var(--tm-accent)] text-[var(--tm-accent-text)]"
+                  : "text-[var(--tm-dim)] hover:text-[var(--tm-text)]"
               }`}
             >
               {t(`dashboard.terminal.tabs.${k}`)}
@@ -266,15 +266,15 @@ function TerminalDashboard() {
         <div className="max-h-56 overflow-auto p-3">
           {tab === "positions" &&
             (summary.rows.length === 0 ? (
-              <p className="text-xs text-[#9a9786]">
+              <p className="text-xs text-[var(--tm-dim)]">
                 {t("dashboard.summary.heatmapEmpty")}
               </p>
             ) : (
               <table className="w-full min-w-[520px] text-left text-xs">
                 <tbody>
                   {summary.rows.map((r) => (
-                    <tr key={r.symbol} className="border-b border-[#1d1c17]">
-                      <td className="py-1.5 font-bold text-amber-400">{r.symbol}</td>
+                    <tr key={r.symbol} className="border-b border-[var(--tm-border)]">
+                      <td className="py-1.5 font-bold text-[var(--tm-accent-text)]">{r.symbol}</td>
                       <td className="py-1.5 text-right tabular-nums">{r.shares}</td>
                       <td className="py-1.5 text-right tabular-nums">{format(r.price)}</td>
                       <td className="py-1.5 text-right tabular-nums">{format(r.value)}</td>
@@ -286,12 +286,12 @@ function TerminalDashboard() {
             ))}
           {tab === "alerts" &&
             (alerts.length === 0 ? (
-              <p className="text-xs text-[#9a9786]">{t("alerts.empty")}</p>
+              <p className="text-xs text-[var(--tm-dim)]">{t("alerts.empty")}</p>
             ) : (
               <ul className="space-y-1 text-xs">
                 {alerts.map((a) => (
                   <li key={a.id}>
-                    <b className="text-amber-400">{a.symbol}</b> {a.direction}{" "}
+                    <b className="text-[var(--tm-accent-text)]">{a.symbol}</b> {a.direction}{" "}
                     {a.targetPrice} {a.triggered && `· ${t("alerts.triggered")}`}
                   </li>
                 ))}
@@ -299,18 +299,18 @@ function TerminalDashboard() {
             ))}
           {tab === "history" &&
             (trades.length === 0 ? (
-              <p className="text-xs text-[#9a9786]">{t("history.empty")}</p>
+              <p className="text-xs text-[var(--tm-dim)]">{t("history.empty")}</p>
             ) : (
               <ul className="space-y-1 text-xs">
                 {trades.slice(0, 8).map((tr) => (
                   <li key={tr.id}>
-                    <span className="text-[#8c8a7a]">
+                    <span className="text-[var(--tm-dim)]">
                       {new Date(tr.timestamp).toLocaleString()}
                     </span>{" "}
-                    <b className={tr.type === "buy" ? "text-emerald-300" : "text-rose-300"}>
+                    <b className={tr.type === "buy" ? "text-[var(--tm-up)]" : "text-[var(--tm-down)]"}>
                       {tr.type.toUpperCase()}
                     </b>{" "}
-                    <b className="text-amber-400">{tr.symbol}</b> {tr.shares} @{" "}
+                    <b className="text-[var(--tm-accent-text)]">{tr.symbol}</b> {tr.shares} @{" "}
                     {format(tr.price)}
                   </li>
                 ))}

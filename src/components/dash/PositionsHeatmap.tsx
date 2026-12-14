@@ -15,11 +15,18 @@ function Tile({ tile }: { tile: HeatTile }) {
       style={{ backgroundColor: heatColor(tile.dp) }}
       title={`${tile.symbol} ${formatChange(tile.dp)} · ${(tile.weight * 100).toFixed(0)}% of positions`}
     >
-      <div className="truncate text-sm font-bold leading-none sm:text-base">
-        {tile.symbol}
-      </div>
-      <div className="truncate text-xs font-semibold tabular-nums">
-        {formatChange(tile.dp)}
+      {/*
+       * Symbol and change share one line. Stacked, they needed about two
+       * lines of height, which the smallest tile in a three-position
+       * portfolio does not have, and the tile clipped the symbol in half.
+       */}
+      <div className="flex min-w-0 items-baseline gap-1.5">
+        <span className="truncate text-sm font-bold leading-none sm:text-base">
+          {tile.symbol}
+        </span>
+        <span className="shrink-0 text-xs font-semibold tabular-nums leading-none">
+          {formatChange(tile.dp)}
+        </span>
       </div>
     </div>
   );
