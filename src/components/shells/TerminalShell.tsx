@@ -1,3 +1,4 @@
+import { useCallback, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { Command, LogOut } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -9,6 +10,8 @@ import { useGreeting } from "../../hooks/useGreeting";
 import { useLogout } from "../../hooks/useLogout";
 import LanguageSelect from "../controls/LanguageSelect";
 import ThemeSelect from "../controls/ThemeSelect";
+import ShortcutSheet from "../ShortcutSheet";
+import { useGlobalShortcuts } from "../../hooks/useGlobalShortcuts";
 
 /**
  * The one shell. Monospaced and dense in both themes: `is-light` swaps the
@@ -22,6 +25,11 @@ function TerminalShell() {
   const { theme } = useTheme();
   const { firstName } = useGreeting();
   const handleLogout = useLogout();
+  const [helpOpen, setHelpOpen] = useState(false);
+
+  const onHelp = useCallback(() => setHelpOpen(true), []);
+  const closeHelp = useCallback(() => setHelpOpen(false), []);
+  useGlobalShortcuts(onHelp);
 
   const armed = alerts.filter((a) => !a.triggered).length;
 
@@ -96,17 +104,61 @@ function TerminalShell() {
         <Outlet />
       </main>
 
-      {/* Board B's status line: what is live, and what the keyboard does. */}
-      <footer className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--tm-border)] bg-[var(--tm-surface)] px-4 py-1.5 text-[11px] text-[var(--tm-dim)]">
-        <span className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--tm-up)]" />
-          {t("shell.status.source")}
-        </span>
-        <span>{t("shell.status.paper")}</span>
-        <span className="ml-auto hidden sm:inline">
-          {t("shell.status.keys")}
-        </span>
+      {/*
+       * The function-key strip. Every page is one keystroke away and the
+       * strip says which, so the shortcuts are discoverable without
+       * opening the sheet. The status line keeps its row underneath.
+       */}
+      <footer className="sticky bottom-0 border-t border-[var(--tm-border)] bg-[var(--tm-surface)]">
+        <nav
+          className="flex overflow-x-auto"
+          aria-label={t("shell.tabs.label")}
+        >
+          {NAV_ITEMS.map((item, i) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === "/"}
+              className={({ isActive }) =>
+                `flex shrink-0 items-baseline gap-1.5 border-r border-[var(--tm-border)] px-3 py-1.5 text-[11px] uppercase tracking-wide ${
+                  isActive
+                    ? "bg-[var(--tm-accent-soft)] text-[var(--tm-accent-text)]"
+                    : "text-[var(--tm-dim)] hover:bg-[var(--tm-hover)] hover:text-[var(--tm-text)]"
+                }`
+              }
+            >
+              <span className="font-bold text-[var(--tm-accent-text)]">
+                {i + 1}
+              </span>
+              {t(`nav.${item.key}`)}
+              {item.key === "alerts" && armed > 0 && (
+                <span className="rounded-sm bg-[var(--tm-accent)] px-1 text-[10px] font-bold text-[var(--tm-bg)]">
+                  {armed}
+                </span>
+              )}
+            </NavLink>
+          ))}
+          <button
+            onClick={onHelp}
+            className="ml-auto shrink-0 border-l border-[var(--tm-border)] px-3 py-1.5 text-[11px] uppercase tracking-wide text-[var(--tm-dim)] hover:bg-[var(--tm-hover)] hover:text-[var(--tm-text)]"
+          >
+            <span className="font-bold text-[var(--tm-accent-text)]">?</span>{" "}
+            {t("shortcuts.title")}
+          </button>
+        </nav>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--tm-border)] px-4 py-1 text-[11px] text-[var(--tm-dim)]">
+          <span className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--tm-up)]" />
+            {t("shell.status.source")}
+          </span>
+          <span>{t("shell.status.paper")}</span>
+          <span className="ml-auto hidden sm:inline">
+            {t("shell.status.keys")}
+          </span>
+        </div>
       </footer>
+
+      <ShortcutSheet open={helpOpen} onClose={closeHelp} />
     </div>
   );
 }
