@@ -26,7 +26,7 @@
     "email": "Email",
     "emailPlaceholder": "you@example.com",
     "password": "Password",
-    "passwordHint": "Use at least 6 characters.",
+    "passwordHint": "Length beats complexity — 6 characters minimum, a short sentence is better.",
     "dob": "Date of birth",
     "address": "Address",
     "addressPlaceholder": "Street, city, country",
@@ -43,7 +43,27 @@
       "weakPassword": "Password should be at least 6 characters.",
       "missingPassword": "Please enter a password.",
       "wrongCredentials": "Incorrect email or password.",
-      "generic": "Something went wrong."
+      "generic": "Something went wrong.",
+      "passwordsDiffer": "The two passwords do not match"
+    },
+    "loginTitle": "Welcome back",
+    "signupTitle": "Open a paper account",
+    "loginBlurb": "Sign in to pick up the portfolio, watchlist and alerts you left behind.",
+    "signupBlurb": "An account takes a moment and costs nothing. It exists so your portfolio, watchlist and alerts survive a refresh.",
+    "points": {
+      "virtual": "You start with $100,000 of virtual cash.",
+      "live": "Quotes are real and arrive live from Finnhub.",
+      "nothing": "No card, no real money, nothing to lose."
+    },
+    "confirmPassword": "Confirm password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "backHome": "Back to home",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
     }
   },
   "app": {
@@ -412,5 +432,75 @@
     "emailFormat": "That does not look like an email address",
     "passwordRequired": "Enter your password",
     "passwordTooShort": "Password must be at least 6 characters"
+  },
+  "landing": {
+    "nav": {
+      "how": "How it works",
+      "source": "Source",
+      "login": "Log in",
+      "join": "Join"
+    },
+    "hero": {
+      "eyebrow": "A PAPER-TRADING TERMINAL",
+      "headlineLead": "Learn the market on real prices,",
+      "headlineAccent": "with money that isn't yours to lose.",
+      "body": "Start with {{cash}} of virtual cash. Follow live quotes, place practice trades from the keyboard, and see exactly how your decisions played out.",
+      "ctaPrimary": "Create an account",
+      "ctaSecondary": "Log in"
+    },
+    "stats": {
+      "cash": "Virtual starting cash",
+      "languages": "Languages",
+      "realMoney": "Real money at risk"
+    },
+    "how": {
+      "title": "One position, one week",
+      "subtitle": "What the terminal does while you get on with your day.",
+      "open": {
+        "when": "Monday",
+        "title": "You open a position",
+        "body": "Press Ctrl+K, type buy nvda 10, read the ticket, confirm. The cost and your cash afterwards are shown before anything happens."
+      },
+      "watch": {
+        "when": "Wednesday",
+        "title": "A target is set",
+        "body": "Type alert nvda and pick a price. The terminal watches the quote and notifies the browser when it is crossed."
+      },
+      "act": {
+        "when": "Thursday",
+        "title": "It crosses",
+        "body": "The alert fires and moves to Triggered. The positions heatmap and the day figure move with it."
+      },
+      "learn": {
+        "when": "Friday",
+        "title": "You see what happened",
+        "body": "The trade log keeps every fill with its price and time, so the week is a record rather than a memory."
+      }
+    },
+    "stack": {
+      "title": "Under the hood",
+      "body": "Built as portfolio evidence, not a tutorial follow-along. Typed translation keys fail the build rather than the page, the trade maths is unit tested, and the whole thing ships through CI to a container and a cluster."
+    },
+    "ticket": {
+      "eyebrow": "TRY THE ORDER TICKET",
+      "title": "Type a trade. Read the ticket. Nothing is placed.",
+      "body": "This box runs the same command parser and quantity rules as the terminal itself. Edit the line or pick an example. It uses sample prices and saves nothing.",
+      "commandLabel": "Command",
+      "buyHeadline": "Buy {{qty}} {{symbol}}",
+      "sellHeadline": "Sell {{qty}} {{symbol}}",
+      "price": "Price",
+      "cost": "Estimated cost",
+      "proceeds": "Estimated proceeds",
+      "cashAfter": "Cash after",
+      "noteOk": "Sample data. In the terminal you confirm before anything happens, and the money is virtual.",
+      "noteBroke": "The terminal blocks this order before it is placed, because the cash will not cover it.",
+      "hintHeadline": "Try: buy nvda 10",
+      "hintBody": "Write buy or sell, then a symbol, then a whole number. Sample symbols: {{symbols}}.",
+      "unknownSymbol": "No sample price for {{symbol}}"
+    },
+    "closing": {
+      "title": "Ready when you are."
+    },
+    "disclaimer": "Paper trading only. All money is virtual and nothing here is financial advice. Quotes are real; sample prices are used on this page."
   }
 }

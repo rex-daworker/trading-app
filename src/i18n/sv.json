@@ -26,7 +26,7 @@
     "email": "E-post",
     "emailPlaceholder": "du@exempel.com",
     "password": "Lösenord",
-    "passwordHint": "Använd minst 6 tecken.",
+    "passwordHint": "Längd slår komplexitet — minst 6 tecken, en kort mening är bättre.",
     "dob": "Födelsedatum",
     "address": "Adress",
     "addressPlaceholder": "Gata, stad, land",
@@ -43,7 +43,27 @@
       "weakPassword": "Lösenordet bör vara minst 6 tecken.",
       "missingPassword": "Ange ett lösenord.",
       "wrongCredentials": "Fel e-post eller lösenord.",
-      "generic": "Något gick fel."
+      "generic": "Något gick fel.",
+      "passwordsDiffer": "Lösenorden stämmer inte överens"
+    },
+    "loginTitle": "Välkommen tillbaka",
+    "signupTitle": "Öppna ett övningskonto",
+    "loginBlurb": "Logga in för att fortsätta med portföljen, bevakningslistan och varningarna du lämnade.",
+    "signupBlurb": "Ett konto tar en stund och kostar ingenting. Det finns för att din portfölj, bevakningslista och dina varningar ska överleva en omladdning.",
+    "points": {
+      "virtual": "Du börjar med 100 000 dollar i virtuella pengar.",
+      "live": "Kurserna är riktiga och kommer live från Finnhub.",
+      "nothing": "Inget kort, inga riktiga pengar, inget att förlora."
+    },
+    "confirmPassword": "Bekräfta lösenord",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
+    "backHome": "Tillbaka till startsidan",
+    "strength": {
+      "weak": "Svagt",
+      "fair": "Okej",
+      "good": "Bra",
+      "strong": "Starkt"
     }
   },
   "app": {
@@ -412,5 +432,75 @@
     "emailFormat": "Det ser inte ut som en e-postadress",
     "passwordRequired": "Ange ditt lösenord",
     "passwordTooShort": "Lösenordet måste vara minst 6 tecken"
+  },
+  "landing": {
+    "nav": {
+      "how": "Så fungerar det",
+      "source": "Källkod",
+      "login": "Logga in",
+      "join": "Gå med"
+    },
+    "hero": {
+      "eyebrow": "EN TERMINAL FÖR ÖVNINGSHANDEL",
+      "headlineLead": "Lär dig marknaden på riktiga kurser,",
+      "headlineAccent": "med pengar du inte kan förlora.",
+      "body": "Börja med {{cash}} i virtuella pengar. Följ riktiga kurser, gör övningsaffärer från tangentbordet och se exakt hur dina beslut föll ut.",
+      "ctaPrimary": "Skapa konto",
+      "ctaSecondary": "Logga in"
+    },
+    "stats": {
+      "cash": "Virtuellt startkapital",
+      "languages": "Språk",
+      "realMoney": "Riktiga pengar i spel"
+    },
+    "how": {
+      "title": "En position, en vecka",
+      "subtitle": "Vad terminalen gör medan du sköter ditt.",
+      "open": {
+        "when": "Måndag",
+        "title": "Du öppnar en position",
+        "body": "Tryck Ctrl+K, skriv buy nvda 10, läs ordern och bekräfta. Kostnaden och dina kontanter efteråt visas innan något händer."
+      },
+      "watch": {
+        "when": "Onsdag",
+        "title": "Ett mål sätts",
+        "body": "Skriv alert nvda och välj ett pris. Terminalen bevakar kursen och meddelar webbläsaren när den passeras."
+      },
+      "act": {
+        "when": "Torsdag",
+        "title": "Den passeras",
+        "body": "Varningen utlöses och flyttas till Utlöst. Värmekartan och dagens siffra följer med."
+      },
+      "learn": {
+        "when": "Fredag",
+        "title": "Du ser vad som hände",
+        "body": "Affärsloggen behåller varje avslut med pris och tid, så veckan blir ett protokoll i stället för ett minne."
+      }
+    },
+    "stack": {
+      "title": "Under huven",
+      "body": "Byggt som portföljbevis, inte som en handledning att följa. Typade översättningsnycklar fäller bygget i stället för sidan, affärsmatematiken är enhetstestad, och alltihop går genom CI till en container och ett kluster."
+    },
+    "ticket": {
+      "eyebrow": "PROVA ORDERN",
+      "title": "Skriv en affär. Läs ordern. Inget läggs.",
+      "body": "Den här rutan kör samma kommandotolk och samma antalsregler som terminalen. Ändra raden eller välj ett exempel. Den använder exempelkurser och sparar ingenting.",
+      "commandLabel": "Kommando",
+      "buyHeadline": "Köp {{qty}} {{symbol}}",
+      "sellHeadline": "Sälj {{qty}} {{symbol}}",
+      "price": "Pris",
+      "cost": "Beräknad kostnad",
+      "proceeds": "Beräknad intäkt",
+      "cashAfter": "Kontanter efter",
+      "noteOk": "Exempeldata. I terminalen bekräftar du innan något händer, och pengarna är virtuella.",
+      "noteBroke": "Terminalen stoppar den här ordern innan den läggs, eftersom pengarna inte räcker.",
+      "hintHeadline": "Prova: buy nvda 10",
+      "hintBody": "Skriv buy eller sell, sedan en symbol och ett heltal. Exempelsymboler: {{symbols}}.",
+      "unknownSymbol": "Inget exempelpris för {{symbol}}"
+    },
+    "closing": {
+      "title": "Redo när du är."
+    },
+    "disclaimer": "Endast övningshandel. Alla pengar är virtuella och ingenting här är finansiell rådgivning. Kurserna är riktiga; på den här sidan används exempelpriser."
   }
 }

@@ -6,6 +6,7 @@ import News from "./pages/News";
 import Settings from "./pages/Settings";
 import Account from "./pages/Account";
 import AuthPage from "./pages/AuthPage";
+import Landing from "./pages/Landing";
 import { useAuth } from "./context/AuthContext";
 import Alerts from "./pages/Alerts";
 import History from "./pages/History";
@@ -21,8 +22,17 @@ function App() {
     );
   }
 
+  // Logged out, the site is public: "/" is the landing page, with the sign-in
+  // and sign-up forms on their own routes. Anything else returns to "/".
   if (!user) {
-    return <AuthPage />;
+    return (
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<AuthPage mode="login" />} />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
   }
 
   return (

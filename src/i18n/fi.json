@@ -26,7 +26,7 @@
     "email": "Sähköposti",
     "emailPlaceholder": "sina@esimerkki.com",
     "password": "Salasana",
-    "passwordHint": "Käytä vähintään 6 merkkiä.",
+    "passwordHint": "Pituus voittaa monimutkaisuuden — vähintään 6 merkkiä, lyhyt lause on parempi.",
     "dob": "Syntymäaika",
     "address": "Osoite",
     "addressPlaceholder": "Katu, kaupunki, maa",
@@ -43,7 +43,27 @@
       "weakPassword": "Salasanan tulee olla vähintään 6 merkkiä.",
       "missingPassword": "Anna salasana.",
       "wrongCredentials": "Väärä sähköposti tai salasana.",
-      "generic": "Jokin meni pieleen."
+      "generic": "Jokin meni pieleen.",
+      "passwordsDiffer": "Salasanat eivät täsmää"
+    },
+    "loginTitle": "Tervetuloa takaisin",
+    "signupTitle": "Avaa harjoitustili",
+    "loginBlurb": "Kirjaudu sisään ja jatka salkustasi, seurantalistastasi ja hälytyksistäsi.",
+    "signupBlurb": "Tilin luominen vie hetken eikä maksa mitään. Se on olemassa, jotta salkkusi, seurantalistasi ja hälytyksesi säilyvät päivityksen yli.",
+    "points": {
+      "virtual": "Aloitat 100 000 dollarin virtuaalikäteisellä.",
+      "live": "Kurssit ovat oikeita ja tulevat Finnhubista.",
+      "nothing": "Ei korttia, ei oikeaa rahaa, ei menetettävää."
+    },
+    "confirmPassword": "Vahvista salasana",
+    "showPassword": "Näytä salasana",
+    "hidePassword": "Piilota salasana",
+    "backHome": "Takaisin etusivulle",
+    "strength": {
+      "weak": "Heikko",
+      "fair": "Kohtalainen",
+      "good": "Hyvä",
+      "strong": "Vahva"
     }
   },
   "app": {
@@ -412,5 +432,75 @@
     "emailFormat": "Tämä ei näytä sähköpostiosoitteelta",
     "passwordRequired": "Syötä salasanasi",
     "passwordTooShort": "Salasanan on oltava vähintään 6 merkkiä"
+  },
+  "landing": {
+    "nav": {
+      "how": "Miten toimii",
+      "source": "Lähdekoodi",
+      "login": "Kirjaudu",
+      "join": "Liity"
+    },
+    "hero": {
+      "eyebrow": "HARJOITUSKAUPANKÄYNNIN TERMINAALI",
+      "headlineLead": "Opi markkinoita oikeilla hinnoilla,",
+      "headlineAccent": "rahalla jota et voi menettää.",
+      "body": "Aloita {{cash}} virtuaalikäteisellä. Seuraa oikeita kursseja, tee harjoituskauppoja näppäimistöltä ja näe tarkalleen, miten päätöksesi toimivat.",
+      "ctaPrimary": "Luo tili",
+      "ctaSecondary": "Kirjaudu"
+    },
+    "stats": {
+      "cash": "Virtuaalinen aloituspääoma",
+      "languages": "Kieltä",
+      "realMoney": "Oikeaa rahaa pelissä"
+    },
+    "how": {
+      "title": "Yksi positio, yksi viikko",
+      "subtitle": "Mitä terminaali tekee sillä aikaa kun hoidat omia asioitasi.",
+      "open": {
+        "when": "Maanantai",
+        "title": "Avaat position",
+        "body": "Paina Ctrl+K, kirjoita buy nvda 10, lue lomake ja vahvista. Kustannus ja jäljelle jäävä käteinen näkyvät ennen toteutusta."
+      },
+      "watch": {
+        "when": "Keskiviikko",
+        "title": "Asetat tavoitteen",
+        "body": "Kirjoita alert nvda ja valitse hinta. Terminaali seuraa kurssia ja ilmoittaa selaimeen kun raja ylittyy."
+      },
+      "act": {
+        "when": "Torstai",
+        "title": "Raja ylittyy",
+        "body": "Hälytys laukeaa ja siirtyy Lauennut-ryhmään. Positioiden lämpökartta ja päivän luku muuttuvat mukana."
+      },
+      "learn": {
+        "when": "Perjantai",
+        "title": "Näet mitä tapahtui",
+        "body": "Kauppapäiväkirja säilyttää jokaisen toteutuksen hintoineen ja aikoineen, joten viikko on tallenne eikä muistikuva."
+      }
+    },
+    "stack": {
+      "title": "Konepellin alla",
+      "body": "Rakennettu portfolion näyttötyöksi, ei opetusvideon perässä. Tyypitetyt käännösavaimet kaatavat käännöksen eivätkä sivua, kauppalaskenta on yksikkötestattu, ja kokonaisuus kulkee CI:n kautta konttiin ja klusteriin."
+    },
+    "ticket": {
+      "eyebrow": "KOKEILE TOIMEKSIANTOA",
+      "title": "Kirjoita kauppa. Lue lomake. Mitään ei toteuteta.",
+      "body": "Tämä laatikko käyttää samaa komentotulkkia ja samoja määräsääntöjä kuin terminaali. Muokkaa riviä tai valitse esimerkki. Hinnat ovat esimerkkejä, eikä mitään tallenneta.",
+      "commandLabel": "Komento",
+      "buyHeadline": "Osta {{qty}} {{symbol}}",
+      "sellHeadline": "Myy {{qty}} {{symbol}}",
+      "price": "Hinta",
+      "cost": "Arvioitu kustannus",
+      "proceeds": "Arvioitu tuotto",
+      "cashAfter": "Käteinen jälkeen",
+      "noteOk": "Esimerkkidataa. Terminaalissa vahvistat kaupan ennen toteutusta, ja raha on virtuaalista.",
+      "noteBroke": "Terminaali estää tämän toimeksiannon, koska käteinen ei riitä.",
+      "hintHeadline": "Kokeile: buy nvda 10",
+      "hintBody": "Kirjoita buy tai sell, sitten tunnus ja kokonaisluku. Esimerkkitunnukset: {{symbols}}.",
+      "unknownSymbol": "Ei esimerkkihintaa tunnukselle {{symbol}}"
+    },
+    "closing": {
+      "title": "Valmiina kun sinä olet."
+    },
+    "disclaimer": "Vain harjoituskaupankäyntiä. Kaikki raha on virtuaalista eikä mikään tässä ole sijoitusneuvontaa. Kurssit ovat oikeita; tällä sivulla käytetään esimerkkihintoja."
   }
 }
