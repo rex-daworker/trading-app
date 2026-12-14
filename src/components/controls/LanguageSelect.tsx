@@ -1,11 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { supportedLanguages } from "../../i18n";
 import type { SupportedLanguage } from "../../i18n";
-import {
-  OPTION_CLASSES,
-  selectClasses,
-  selectStyle,
-} from "./selectStyles";
+import { OPTION_CLASSES, selectClasses } from "./selectStyles";
 import type { SelectVariant } from "./selectStyles";
 
 /**
@@ -47,7 +43,6 @@ function LanguageSelect({
       }}
       aria-label={ariaLabel ?? t("settings.language.label")}
       className={selectClasses(variant)}
-      style={selectStyle(variant)}
     >
       {supportedLanguages.map((lng) => (
         <option key={lng} value={lng} className={OPTION_CLASSES}>

@@ -94,11 +94,11 @@ function OrderTicket({
     <div className="flex h-full flex-col gap-3 p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold">{t("palette.ticket.title")}</h3>
-        <span className="rounded-full border border-amber-500/50 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
+        <span className="rounded-full border border-[var(--tm-accent)]/50 bg-[var(--tm-accent-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--tm-accent-text)]">
           {t("palette.ticket.paper")}
         </span>
       </div>
-      <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-white/10 dark:bg-white/5">
+      <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 dark:border-white/10 dark:bg-[var(--tm-hover)]">
         <div className="text-xs text-gray-500 dark:text-gray-400">
           {ticket.symbol} · {ticket.name}
         </div>
@@ -146,7 +146,7 @@ function OrderTicket({
         )}
       </dl>
       {error && (
-        <p role="alert" className="text-sm text-rose-600 dark:text-rose-300">
+        <p role="alert" className="text-sm text-rose-600 dark:text-[var(--tm-down)]">
           {error}
         </p>
       )}
@@ -364,7 +364,7 @@ function PaletteDialog() {
                 className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 ${
                   i === active
                     ? "bg-violet-100 dark:bg-violet-500/25"
-                    : "hover:bg-gray-100 dark:hover:bg-white/5"
+                    : "hover:bg-gray-100 dark:hover:bg-[var(--tm-hover)]"
                 }`}
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-white/10">

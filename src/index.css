@@ -127,19 +127,28 @@ html {
   --tm-hover: rgb(255 255 255 / 0.05);
 }
 
+/*
+ * The light terminal is paper and ink, not a dimmed version of the dark one.
+ *
+ * Its first draft used a mustard accent (#a16207) on a yellow cream. Both
+ * passed contrast, but hue was the problem, not contrast: a dark yellow-brown
+ * set in large monospace on a yellow ground reads as sepia. Here the ground
+ * is near-white, the body is ink rather than warm brown, and the accent is a
+ * rust that stays orange at display sizes instead of turning muddy.
+ */
 .terminal.is-light {
-  --tm-bg: #faf7ef;
-  --tm-surface: #fffdf7;
-  --tm-raised: #f3eee0;
-  --tm-border: #e0d9c6;
-  --tm-text: #2b2a24;
-  --tm-dim: #6b6757;
-  --tm-accent: #a16207;
-  --tm-accent-text: #854d0e;
-  --tm-accent-soft: rgb(161 98 7 / 0.12);
+  --tm-bg: #fbfaf7;
+  --tm-surface: #ffffff;
+  --tm-raised: #f4f2ed;
+  --tm-border: #e4e0d8;
+  --tm-text: #1b1a17;
+  --tm-dim: #63605a;
+  --tm-accent: #c2410c;
+  --tm-accent-text: #9a3412;
+  --tm-accent-soft: rgb(194 65 12 / 0.1);
   --tm-up: #047857;
   --tm-down: #be123c;
-  --tm-hover: rgb(0 0 0 / 0.04);
+  --tm-hover: rgb(0 0 0 / 0.035);
 }
 
 /* Zebra striping makes dense tables scannable without extra borders. */

@@ -2,11 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "../../context/ThemeContext";
 import { THEME_MODES } from "../../lib/theme";
 import type { ThemeMode } from "../../lib/theme";
-import {
-  OPTION_CLASSES,
-  selectClasses,
-  selectStyle,
-} from "./selectStyles";
+import { OPTION_CLASSES, selectClasses } from "./selectStyles";
 import type { SelectVariant } from "./selectStyles";
 
 interface ThemeSelectProps {
@@ -26,7 +22,6 @@ function ThemeSelect({ variant = "header", id, ariaLabel }: ThemeSelectProps) {
       onChange={(e) => setMode(e.target.value as ThemeMode)}
       aria-label={ariaLabel ?? t("settings.theme.label")}
       className={selectClasses(variant)}
-      style={selectStyle(variant)}
     >
       {THEME_MODES.map((m) => (
         <option key={m} value={m} className={OPTION_CLASSES}>
