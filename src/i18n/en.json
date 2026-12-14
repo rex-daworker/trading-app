@@ -7,6 +7,7 @@
     "dob": "Date of birth",
     "address": "Address",
     "avatar": "Avatar",
+    "avatarUnspecified": "Prefer not to say",
     "avatarMan": "Man",
     "avatarWoman": "Woman",
     "save": "Save changes",
