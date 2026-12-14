@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../context/AuthContext";
 import { useProfile } from "../context/ProfileContext";
+import { avatarFace } from "../lib/avatar";
 
 function greetingKeyForHour(h: number) {
   if (h < 12) return "greeting.morning" as const;
@@ -18,8 +19,7 @@ export function useGreeting() {
     profile?.fullName?.trim().split(" ")[0] ||
     user?.email?.split("@")[0] ||
     "there";
-  const face =
-    profile?.avatar === "woman" ? "👩" : profile?.avatar === "man" ? "👨" : "🧑";
+  const face = avatarFace(profile?.avatar);
   const greeting = t(greetingKeyForHour(new Date().getHours()));
 
   return { firstName, face, greeting, email: user?.email ?? "" };

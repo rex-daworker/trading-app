@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { doc, onSnapshot, setDoc } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuth } from "./AuthContext";
+import type { Avatar } from "../lib/avatar";
 
 export interface Profile {
   fullName: string;
   dob: string;
   address: string;
-  avatar: "man" | "woman";
+  avatar: Avatar;
 }
 
 interface ProfileContextValue {

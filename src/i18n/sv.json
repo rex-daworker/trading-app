@@ -7,6 +7,7 @@
     "dob": "Födelsedatum",
     "address": "Adress",
     "avatar": "Avatar",
+    "avatarUnspecified": "Vill inte uppge",
     "avatarMan": "Man",
     "avatarWoman": "Kvinna",
     "save": "Spara ändringar",

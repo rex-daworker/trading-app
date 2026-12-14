@@ -4,6 +4,14 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { useTranslation } from "react-i18next";
 import {
+  AVATARS,
+  AVATAR_LABEL_KEYS,
+  DEFAULT_AVATAR,
+  avatarFace,
+  parseAvatar,
+  type Avatar,
+} from "../lib/avatar";
+import {
   MAX_ADDRESS_LENGTH,
   MAX_NAME_LENGTH,
   validateAddress,
@@ -40,7 +48,7 @@ function Account() {
   const [fullName, setFullName] = useState("");
   const [dob, setDob] = useState("");
   const [address, setAddress] = useState("");
-  const [avatar, setAvatar] = useState<"man" | "woman">("man");
+  const [avatar, setAvatar] = useState<Avatar>(DEFAULT_AVATAR);
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState({ fullName: "", dob: "", address: "" });
 
@@ -54,7 +62,7 @@ function Account() {
       setFullName(profile.fullName ?? "");
       setDob(profile.dob ?? "");
       setAddress(profile.address ?? "");
-      setAvatar(profile.avatar ?? "man");
+      setAvatar(parseAvatar(profile.avatar));
       initialized.current = true;
     }
   }, [profile]);
@@ -98,7 +106,7 @@ function Account() {
     }
   };
 
-  const face = avatar === "woman" ? "👩" : "👨";
+  const face = avatarFace(avatar);
   return (
     <div className="max-w-lg">
       <h2 className="text-2xl font-bold">{t("account.title")}</h2>
@@ -191,23 +199,21 @@ function Account() {
           <div
             role="radiogroup"
             aria-labelledby="account-avatar-label"
-            className="mt-1 flex gap-2"
+            className="mt-1 flex flex-wrap gap-2"
           >
-            {(["man", "woman"] as const).map((opt) => (
+            {AVATARS.map((opt) => (
               <button
                 key={opt}
                 role="radio"
                 aria-checked={avatar === opt}
                 onClick={() => setAvatar(opt)}
                 className={`rounded-md border px-4 py-2 text-sm ${
-      avatar === opt
+                  avatar === opt
                     ? "border-[var(--tm-accent)] bg-[var(--tm-accent-soft)]"
                     : "border-[var(--tm-border)]"
                 }`}
               >
-                {opt === "woman"
-                  ? `👩 ${t("account.avatarWoman")}`
-                  : `👨 ${t("account.avatarMan")}`}{" "}
+                {`${avatarFace(opt)} ${t(AVATAR_LABEL_KEYS[opt])}`}
               </button>
             ))}
           </div>
