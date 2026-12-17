@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import SearchBar from "../../components/SearchBar";
 import CandlestickChart from "../../components/CandlestickChart";
@@ -15,6 +15,7 @@ import { useTrades } from "../../hooks/useTrades";
 import { useWatchlistQuotes } from "../../hooks/useWatchlistQuotes";
 import { formatChange } from "../../lib/heat";
 import { goalProgress } from "../../lib/summary";
+import { hasCommandModifier, isTypingTarget, nextIndex } from "../../lib/keys";
 
 type Tab = "positions" | "alerts" | "history";
 
@@ -51,6 +52,44 @@ function TerminalDashboard() {
   const selected = picked ?? rows[0]?.entry.symbol ?? "";
   const candles = useCandles(selected, selected !== "");
   const progress = goalProgress(summary.totalValue, goal);
+
+  /*
+   * j/k walk the watchlist and b/s trade the row you land on, so a whole
+   * order can be placed without reaching for the mouse. The row element
+   * is scrolled into view because the selection is otherwise invisible
+   * once the list is longer than the panel.
+   */
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (hasCommandModifier(e) || isTypingTarget(e.target)) return;
+      if (rows.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const delta = key === "j" ? 1 : key === "k" ? -1 : 0;
+
+      if (delta !== 0) {
+        e.preventDefault();
+        const at = rows.findIndex((r) => r.entry.symbol === selected);
+        const to = nextIndex(at, delta, rows.length);
+        const symbol = rows[to]?.entry.symbol;
+        if (symbol) {
+          setPicked(symbol);
+          document
+            .getElementById(`row-${symbol}`)
+            ?.scrollIntoView({ block: "nearest" });
+        }
+        return;
+      }
+
+      if ((key === "b" || key === "s") && selected) {
+        e.preventDefault();
+        openPalette(`${key === "b" ? "buy" : "sell"} ${selected} `);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [rows, selected, openPalette]);
 
   const weightOf = (symbol: string) =>
     summary.rows.find((r) => r.symbol === symbol)?.weight ?? 0;
@@ -131,6 +170,8 @@ function TerminalDashboard() {
                   return (
                     <tr
                       key={entry.symbol}
+                      id={`row-${entry.symbol}`}
+                      aria-selected={isSel}
                       onClick={() => setPicked(entry.symbol)}
                       className={`cursor-pointer border-b border-[var(--tm-border)] ${
                         isSel ? "bg-[var(--tm-accent-soft)]" : "hover:bg-[var(--tm-hover)]"

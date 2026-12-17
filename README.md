@@ -24,7 +24,9 @@ TradeFlow is a full-stack trading simulator demonstrating production-grade patte
 
 A user tracks a live stock watchlist, "buys" and "sells" with a simulated cash balance, and sees their portfolio's performance — all against **real market prices**. No real money is involved; it's a portfolio project that demonstrates real-time data handling, authenticated multi-user state, a polished responsive UI, and a full DevOps pipeline from container to cluster.
 
-> **Note:** TradeFlow is desktop-optimized, with mobile responsiveness also supported.
+The interface is a **terminal**: one dense, monospaced layout that every page shares, driven as much by the keyboard as by the mouse. It ships in a dark and a light theme, each with its own designed palette rather than one being an inversion of the other.
+
+> **Note:** TradeFlow is desktop-first. Below 768px it switches to a single-column layout built for the phone rather than a squeezed desktop.
 
 ## Screenshots
 
@@ -38,19 +40,24 @@ A user tracks a live stock watchlist, "buys" and "sells" with a simulated cash b
 
 ## Features
 
-- **Live watchlist** — real-time quotes from Finnhub, with subtle price-flash animations on every update.
+- **Public landing page** — the product explains itself before you sign up, including an interactive order ticket that runs the app's own parser and validator, so the demo cannot drift from the real thing.
+- **Accounts** — email/password sign-up with live password-strength feedback, confirm-password matching, and field-level validation shared with the rest of the app.
+- **Live watchlist** — real-time quotes from Finnhub in a dense table, refreshed on an interval and timestamped in the status line.
 - **Search & manage** — add or remove any symbol; each user's watchlist is persisted per-account in Firestore.
-- **Expandable sparklines** — click a card to reveal a live price chart that builds up over the session.
+- **Candlestick charts** — daily candles for the selected symbol, from Alpha Vantage.
 - **Paper trading** — start with a simulated balance, then buy/sell at live prices. Trades are written atomically and cost basis is tracked with a weighted average.
 - **Portfolio analytics** — cash, holdings value, and total value (with count-up animations), a live profit/loss table, and an allocation donut with a value/percentage breakdown.
+- **Positions heatmap** — a treemap where size is portfolio weight and colour is the day's move.
 - **Price alerts** — set target prices on watched symbols and get notified when they're hit.
 - **Company news** — latest headlines for the day's top movers.
 - **Multi-currency** — view every figure in USD, EUR, GBP, or NGN using live exchange rates.
-- **Accounts & profiles** — email/password auth with an editable profile (name, date of birth, address, avatar).
-- **Dark / light mode** — persisted across sessions.
-- **Responsive layout** — usable on mobile as well as desktop.
+- **Profiles** — editable name, date of birth, address, and an avatar that defaults to "prefer not to say".
+- **Keyboard-driven** — `Ctrl`/`Cmd`+`K` opens a command palette that parses typed orders (`buy NVDA 10`); `1`–`6` jump between pages; `j`/`k` walk the watchlist and `b`/`s` trade the row you land on; `?` lists every shortcut. Keys stand down while you are typing in a field.
+- **CSV export** — download your trade history. Quoted per RFC 4180, dates in ISO, numbers unformatted so the columns stay numeric, and a UTF-8 BOM so Excel reads the Finnish and Swedish rows correctly.
+- **Light, dark, or match the system** — two designed terminal palettes, both measured against WCAG AA, with a third option that follows the OS.
+- **Responsive layout** — a compact single-column shell below 768px, with a session chart and a condensed watchlist.
 - **Thoughtful UX** — toast notifications, confirm dialogs for destructive actions (including logout), and shimmer loading skeletons.
-- **Full multi-language support** — every page and component in English, Finnish, and Swedish, with a flag-based switcher and compile-time type-checked translation keys (a bad or missing key fails the build instead of surfacing at runtime).
+- **Full multi-language support** — every page and component in English, Finnish, and Swedish, selected from a dropdown, with 393 compile-time type-checked translation keys per language (a bad or missing key fails the build instead of surfacing at runtime).
 
 ## Tech stack
 
@@ -65,9 +72,10 @@ A user tracks a live stock watchlist, "buys" and "sells" with a simulated cash b
 | Auth & database      | Firebase Authentication + Cloud Firestore |
 | Icons                | lucide-react                              |
 | Market data          | Finnhub (quotes, search, company news)    |
+| Historical prices    | Alpha Vantage (daily candles)             |
 | Exchange rates       | open.er-api.com                           |
 | Internationalization | react-i18next (English, Finnish, Swedish) |
-| Testing              | Vitest + React Testing Library            |
+| Testing              | Vitest + React Testing Library (137 tests) |
 | Containerization     | Docker (multi-stage build, nginx)         |
 | CI/CD                | GitHub Actions                            |
 | Orchestration        | Kubernetes (`kind`)                       |
@@ -80,6 +88,7 @@ TradeFlow separates **server state** from **application state**:
 - **Server state** (live quotes, news, FX rates) is fetched and cached with **TanStack Query** — automatic refetching, deduping, and stale handling.
 - **Application state** (auth, profile, currency, watchlist, portfolio, theme, toasts, dialogs) is provided through composable **React context providers**.
 - **Persistence** uses **Cloud Firestore** with real-time `onSnapshot` listeners, so the UI reacts the moment data changes. Buy/sell operations use a `writeBatch` so cash and holdings always update together.
+- **Theming** is a set of `--tm-*` CSS custom properties defined once for each theme. Components never name a colour, so a page cannot be correct in one theme and wrong in the other — which is exactly the bug that shipped when the dashboard was left hardcoded.
 - **Security rules** scope every document to its owner, so a signed-in user can only ever read and write their own portfolio, watchlist, and profile.
 
 ## DevOps & Deployment
@@ -182,15 +191,22 @@ kubectl port-forward service/tradeflow-service 8081:80
 
 ```
 src/
-├── api/          # Finnhub + FX fetchers and their response types
-├── hooks/        # Data hooks (quotes, candles, news) + UI hooks (count-up, price-flash, debounce)
-├── context/      # Auth, Profile, Currency, Watchlist, Portfolio, Alerts, Theme, Toast, Confirm
-├── components/   # Layout, Sidebar, StockCard, charts, controls, watermark, skeletons
-├── pages/        # Dashboard, Analytics, Alerts, History, News, Settings, Account, AuthPage
-├── i18n/         # Translation resources (en/fi/sv) and type-safe t() setup
-├── lib/          # Firebase initialization + pure portfolio math (cost basis, validation)
-├── test/         # Vitest setup
-└── types/        # Shared TypeScript types
+├── api/            # Finnhub, Alpha Vantage and FX fetchers, with their response types
+├── hooks/          # Data hooks (quotes, candles, news) + UI hooks (count-up, debounce, shortcuts)
+├── context/        # Auth, Profile, Currency, Watchlist, Portfolio, Alerts, Theme, Palette, Toast, Confirm
+├── components/
+│   ├── shells/     # TerminalShell (desktop) and CompactShell (<768px)
+│   ├── terminal/   # Panel, Table, Stat — the shared grammar every page is built from
+│   ├── dash/       # Heatmap, sparkline, change and chart pieces
+│   ├── controls/   # Language and theme selects
+│   └── …           # Command palette, shortcut sheet, search, charts, skeletons
+├── pages/
+│   ├── dashboards/ # TerminalDashboard and CompactDashboard
+│   └── …           # Landing, AuthPage, Analytics, Alerts, History, News, Settings, Account
+├── i18n/           # Translation resources (en/fi/sv) and type-safe t() setup
+├── lib/            # Firebase init + pure logic: portfolio maths, validation, CSV, keys, theme, treemap
+├── test/           # Vitest setup
+└── types/          # Shared TypeScript types
 ```
 
 ## Disclaimer

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupTradesByDay, summarizeTrades } from "./history";
+import { groupTradesByDay, summarizeTrades, tradeCsvRows } from "./history";
 import type { Trade } from "../context/PortfolioContext";
 
 const trade = (over: Partial<Trade>): Trade => ({
@@ -81,5 +81,58 @@ describe("groupTradesByDay", () => {
 
   it("returns nothing for no trades", () => {
     expect(groupTradesByDay([])).toEqual([]);
+  });
+});
+
+describe("tradeCsvRows", () => {
+  const at = (iso: string) => new Date(iso).getTime();
+  const trade = (over: Partial<Trade> = {}): Trade => ({
+    id: "t1",
+    symbol: "AAPL",
+    type: "buy",
+    shares: 3,
+    price: 100.5,
+    total: 301.5,
+    timestamp: at("2026-12-14T09:30:00Z"),
+    ...over,
+  });
+
+  it("writes dates as ISO, not in a locale", () => {
+    const [row] = tradeCsvRows([trade()]);
+    expect(row[0]).toBe("2026-12-14");
+    expect(row[1]).toBe("09:30");
+  });
+
+  it("keeps numbers unformatted so the column stays numeric", () => {
+    const [row] = tradeCsvRows([trade()]);
+    expect(row[4]).toBe(3);
+    expect(row[5]).toBe(100.5);
+    expect(typeof row[6]).toBe("number");
+  });
+
+  it("uses the stored total rather than recomputing it", () => {
+    // A trade booked with a fee would disagree if we multiplied.
+    const [row] = tradeCsvRows([trade({ total: 305 })]);
+    expect(row[6]).toBe(305);
+  });
+
+  it("falls back to shares x price when no total was stored", () => {
+    const [row] = tradeCsvRows([
+      trade({ total: undefined as unknown as number }),
+    ]);
+    expect(row[6]).toBe(301.5);
+  });
+
+  it("sorts newest first and does not mutate its input", () => {
+    const older = trade({ id: "a", timestamp: at("2026-12-01T10:00:00Z") });
+    const newer = trade({ id: "b", timestamp: at("2026-12-10T10:00:00Z") });
+    const input = [older, newer];
+    const rows = tradeCsvRows(input);
+    expect(rows[0][0]).toBe("2026-12-10");
+    expect(input[0].id).toBe("a");
+  });
+
+  it("writes no rows for no trades", () => {
+    expect(tradeCsvRows([])).toEqual([]);
   });
 });

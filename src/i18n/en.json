@@ -7,6 +7,7 @@
     "dob": "Date of birth",
     "address": "Address",
     "avatar": "Avatar",
+    "avatarUnspecified": "Prefer not to say",
     "avatarMan": "Man",
     "avatarWoman": "Woman",
     "save": "Save changes",
@@ -368,6 +369,9 @@
       "source": "Live · Finnhub quotes, Alpha Vantage candles",
       "paper": "Paper trading · virtual money",
       "keys": "Ctrl+K command palette"
+    },
+    "tabs": {
+      "label": "Pages"
     }
   },
   "palette": {
@@ -502,5 +506,30 @@
       "title": "Ready when you are."
     },
     "disclaimer": "Paper trading only. All money is virtual and nothing here is financial advice. Quotes are real; sample prices are used on this page."
+  },
+  "shortcuts": {
+    "title": "Shortcuts",
+    "close": "Close",
+    "palette": "Command palette",
+    "pages": "Jump to a page",
+    "rows": "Move down / up the watchlist",
+    "buy": "Buy the selected symbol",
+    "sell": "Sell the selected symbol",
+    "help": "This list",
+    "dismiss": "Close whatever is open",
+    "note": "Keys are ignored while you are typing in a field."
+  },
+  "export": {
+    "csv": "Export CSV",
+    "csvAria": "Download these trades as a CSV file"
+  },
+  "cols": {
+    "date": "Date",
+    "time": "Time",
+    "symbol": "Symbol",
+    "side": "Side",
+    "shares": "Shares",
+    "price": "Price",
+    "total": "Total"
   }
 }

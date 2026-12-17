@@ -5,6 +5,12 @@ import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 import { useTranslation } from "react-i18next";
+import {
+  AVATARS,
+  AVATAR_LABEL_KEYS,
+  DEFAULT_AVATAR,
+  type Avatar,
+} from "../lib/avatar";
 import type { TFunction } from "i18next";
 import LanguageSelect from "../components/controls/LanguageSelect";
 import ThemeSelect from "../components/controls/ThemeSelect";
@@ -110,7 +116,7 @@ function AuthPage({ mode }: AuthPageProps) {
   const [fullName, setFullName] = useState("");
   const [dob, setDob] = useState("");
   const [address, setAddress] = useState("");
-  const [avatar, setAvatar] = useState<"man" | "woman">("man");
+  const [avatar, setAvatar] = useState<Avatar>(DEFAULT_AVATAR);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -355,24 +361,24 @@ function AuthPage({ mode }: AuthPageProps) {
                   <div
                     role="radiogroup"
                     aria-labelledby="auth-avatar-label"
-                    className="flex gap-2"
+                    className="grid grid-cols-2 gap-2"
                   >
-                    {(["man", "woman"] as const).map((a) => (
+                    {AVATARS.map((a) => (
                       <button
                         key={a}
                         type="button"
                         role="radio"
                         aria-checked={avatar === a}
                         onClick={() => setAvatar(a)}
-                        className={`min-h-11 flex-1 rounded border px-3 text-xs uppercase tracking-wide ${
+                        className={`min-h-11 rounded border px-3 text-xs uppercase tracking-wide ${
+                          a === DEFAULT_AVATAR ? "col-span-2" : ""
+                        } ${
                           avatar === a
                             ? "border-[var(--tm-accent)] bg-[var(--tm-accent-soft)] text-[var(--tm-accent-text)]"
                             : "border-[var(--tm-border)] text-[var(--tm-dim)] hover:bg-[var(--tm-hover)]"
                         }`}
                       >
-                        {a === "woman"
-                          ? t("account.avatarWoman")
-                          : t("account.avatarMan")}
+                        {t(AVATAR_LABEL_KEYS[a])}
                       </button>
                     ))}
                   </div>

@@ -9,12 +9,13 @@ import {
 import type { User } from 'firebase/auth'
 import { doc, setDoc } from 'firebase/firestore'
 import { auth, db } from '../lib/firebase'
+import type { Avatar } from '../lib/avatar'
 
 export interface SignupProfile {
   fullName: string
   dob: string
   address: string
-  avatar: 'man' | 'woman'
+  avatar: Avatar
 }
 
 interface AuthContextValue {

@@ -86,3 +86,36 @@ export function groupTradesByDay(
       trades: [...list].sort((a, b) => b.timestamp - a.timestamp),
     }));
 }
+
+/**
+ * The trade rows for a CSV export, newest first.
+ *
+ * Dates go out as ISO rather than in the user's locale: an export is read
+ * by spreadsheets and other people's machines, where "14/12/2026" and
+ * "12/14/2026" are the same eight characters and different days. Numbers
+ * go out unrounded and unformatted, with no currency symbol or thousands
+ * separator, so the column stays numeric wherever it lands.
+ */
+export function tradeCsvRows(trades: Trade[]): (string | number)[][] {
+  return [...trades]
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .map((trade) => {
+      const at = new Date(trade.timestamp);
+      return [
+        at.toISOString().slice(0, 10),
+        at.toISOString().slice(11, 16),
+        trade.symbol,
+        trade.type,
+        trade.shares,
+        trade.price,
+        // The stored total is what the trade actually cost; recomputing it
+        // would quietly disagree with the row shown on screen.
+        Number(
+          (typeof trade.total === "number"
+            ? trade.total
+            : trade.shares * trade.price
+          ).toFixed(2),
+        ),
+      ];
+    });
+}
